@@ -39,3 +39,15 @@
 
 # debug information files
 *.dwo
+
+# Python
+__pycache__/
+*.py[cod]
+
+# colcon / ROS 2
+build/
+install/
+log/
+
+# rosbags
+rosbag2_*/
