@@ -43,6 +43,16 @@ rosidl_target_interfaces(trajectory_generator
 rosidl_target_interfaces(path_follower
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
+install(
+  PROGRAMS src/stereo_vo_node2.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+install(
+  FILES src/vo_core.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 # Install files
 install(
   DIRECTORY action src launch config worlds models urdf rviz
