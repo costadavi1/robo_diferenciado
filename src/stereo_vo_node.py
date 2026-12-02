@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""Nó ROS 2 de odometria visual estéreo (Gazebo Fortress + ROS 2 Humble).
-
-Assina: imagens esquerda/direita (sincronizadas) e camera_info.
-Publica: nav_msgs/Odometry, nav_msgs/Path, (opcional) TF odom->base_link e
-         imagem de debug com as features rastreadas.
-"""
 import math
 
 import cv2
@@ -57,7 +50,6 @@ class StereoVONode(Node):
     def __init__(self):
         super().__init__('stereo_visual_odometry')
 
-        # ---------------- parâmetros
         d = self.declare_parameter
         d('left_image_topic', '/stereo/left/image_raw')
         d('left_info_topic', '/stereo/left/camera_info')
@@ -70,7 +62,7 @@ class StereoVONode(Node):
         d('publish_tf', False)
         d('publish_debug_image', True)
         d('planar_motion', False)       # robô terrestre: força z=0, roll=pitch=0
-        d('baseline', 0.12)              # m; <=0 => usa P[0,3] do camera_info direito
+        d('baseline', 0.12)
         d('cam_xyz', [0.15, 0.12, 0.22])   # posição da câmera esquerda em base_link
         d('cam_rpy', [0.0, -0.35, 0.0])   # orientação (corpo, x à frente) em base_link
         d('sync_slop', 0.02)

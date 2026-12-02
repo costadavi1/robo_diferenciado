@@ -44,7 +44,7 @@ rosidl_target_interfaces(path_follower
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 install(
-  PROGRAMS src/stereo_vo_node2.py
+  PROGRAMS src/stereo_vo_node.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
