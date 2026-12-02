@@ -26,18 +26,17 @@ The algorithm is a keyframe-based, feature-tracking pipeline (see
    a new keyframe is created from the current frame.
 6. **Output** – the camera pose is transformed to `base_link` using the camera
    extrinsics (`cam_xyz`, `cam_rpy`).
-
 ## Requirements
 - Ubuntu 22.04
 - ROS2 Humble
 - Gazebo Fortress
 - Python 3.10
-
 ## Installation
 ```bash
-sudo apt install python3-numpy python3-opencv \
+sudo apt install python3-numpy python3-opencv python3-matplotlib \
   ros-humble-message-filters ros-humble-tf2-ros \
-  ros-humble-nav-msgs ros-humble-sensor-msgs ros-humble-geometry-msgs
+  ros-humble-nav-msgs ros-humble-sensor-msgs ros-humble-geometry-msgs \
+  ros-humble-rosbag2
 ```
 
 ## Running
@@ -54,6 +53,59 @@ Drive robot with the keyboard:
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -r /cmd_vel:=/diff_drive_controller/cmd_vel
 ```
 
+![Demo](media/demo.gif)
+
+## Odometry analysis
+
+The script `src/odom_error_analysis.py` compares the wheel odometry (`/odom`) and
+the visual odometry (`/stereo_vo/odom`) against the Gazebo ground truth
+(`/gz/diff_drive/odometry`) using a recorded rosbag.
+ 
+### 1. Record a bag
+With the simulation, the VO node and the teleop running, record only the three
+topics used by the script:
+```bash
+ros2 bag record --use-sim-time -o odom_bag /gz/diff_drive/odometry /odom /stereo_vo/odom
+```
+Drive the robot, then stop the recording with `Ctrl+C`. The `-o` folder must
+not already exist, so use a new name for each recording.
+
+### 2. Run the analysis
+Source ROS 2 (the script needs `rosbag2_py` and `rclpy`) and run it from the
+`src` folder:
+```bash
+source /opt/ros/humble/setup.bash
+cd src
+python3 odom_error_analysis.py ../odom_bag --bag-time
+```
+
+| Option | Description |
+|---|---|
+| `--bag-time` | Use the bag recording time instead of `header.stamp`. Needed if some topic has zeroed or mismatched stamps (the script prints each topic's time range at the start, so you can check). |
+| `--storage mcap` | Use it if the bag was recorded in `mcap` (default is `sqlite3`). |
+| `--gt <topic>` | Ground truth topic (default `/gz/diff_drive/odometry`). |
+| `--est <a> <b>` | The two estimator topics (default `/odom /stereo_vo/odom`). |
+
+### 3. Read the results
+Each estimator is aligned to the ground truth at the first pose, and the script
+prints a table with:
+
+| Metric | Meaning |
+|---|---|
+| ATE RMSE (m) | Position error over the whole trajectory |
+| yaw RMSE (deg) | Orientation error |
+| final error (m) | Distance between the last estimated pose and the ground truth |
+| drift (%) | Final error divided by the total distance traveled |
+
+A plot with the aligned trajectories is also shown.
+
 ## Results
 
-### Video demonstration
+![Trajectories](media/trajectories.jpeg)
+
+Ground-truth distance traveled: 15.42 m.
+ 
+| Estimator | ATE RMSE (m) | yaw RMSE (deg) | final error (m) | drift (%) |
+|---|---|---|---|---|
+| `/odom` (wheels) | 0.380 | 5.28 | 0.660 | 4.28 |
+| `/stereo_vo/odom` (VO) | **0.132** | **2.42** | **0.046** | **0.30** |
