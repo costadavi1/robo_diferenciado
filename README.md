@@ -1,5 +1,7 @@
 # robo_diferenciado
 
+[Video de demonstração](https://drive.google.com/drive/folders/1syCPZHdjPtJNkbOvRwk7hsM3rc8peKvN?usp=drive_link)
+
 Stereo visual odometry for ROS 2, designed for mobile-robot simulations in
 **Gazebo Fortress**. The node subscribes to a stereo camera pair and publishes
 the robot odometry (`nav_msgs/Odometry`), a path for visualization and,
@@ -60,7 +62,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true
 The script `src/odom_error_analysis.py` compares the wheel odometry (`/odom`) and
 the visual odometry (`/stereo_vo/odom`) against the Gazebo ground truth
 (`/gz/diff_drive/odometry`) using a recorded rosbag.
- 
+
 ### 1. Record a bag
 With the simulation, the VO node and the teleop running, record only the three
 topics used by the script:
@@ -104,7 +106,7 @@ A plot with the aligned trajectories is also shown.
 ![Trajectories](media/trajectories.jpeg)
 
 Ground-truth distance traveled: 15.42 m.
- 
+
 | Estimator | ATE RMSE (m) | yaw RMSE (deg) | final error (m) | drift (%) |
 |---|---|---|---|---|
 | `/odom` (wheels) | 0.380 | 5.28 | 0.660 | 4.28 |
