@@ -1,0 +1,53 @@
+orb_visual_odometry:
+  ros__parameters:
+    left_image_topic: /stereo/left/image_raw
+    right_image_topic: /stereo/right/image_raw
+    left_info_topic: /stereo/left/camera_info
+    right_info_topic: /stereo/right/camera_info
+    odom_frame: odom
+    camera_frame: camera_optical_frame
+    publish_tf: true
+    publish_debug_image: true
+    planar_output: true       # ground robot: no z / roll / pitch drift
+    max_path_length: 5000
+
+    extrinsics:
+      xyz: [0.15, 0.06, 0.22]
+      rpy: [0.0, -0.35, 0.0]
+      camera_link_is_gazebo: true   # camera link is x-
+
+    # Baseline [m]. 0 -> derived from right camera_info (P[3] = -fx*B).
+    # Set it if your sim leaves P[3] = 0.
+    baseline_override: 0.12
+
+    # Set true to ignore camera_info and use camera.* (requires baseline_override > 0)
+    use_param_intrinsics: false
+    camera:
+      fx: 381.5
+      fy: 381.5
+      cx: 320.0
+      cy: 240.0
+
+    orb:
+      n_features: 2000
+      scale_factor: 1.2
+      n_levels: 8
+      fast_threshold: 20
+
+    stereo:
+      max_row_diff_px: 1.5
+      max_hamming: 60
+      ratio: 0.8
+      min_depth: 0.3
+      max_depth: 20.0       # reduce for small baselines / noisy depth
+
+    tracking:
+      ratio: 0.8
+      pnp_reproj_px: 2.0
+      pnp_confidence: 0.999
+      pnp_iterations: 200
+      min_inliers: 25
+      refine: true
+      max_translation: 1.0     # m per frame, reject larger jumps
+      max_rotation_deg: 20.0
+      max_failed_frames: 3

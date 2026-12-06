@@ -17,7 +17,15 @@ find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(Eigen3 REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(OpenCV REQUIRED)
 
+add_library(orb_vo_lib SHARED src/orb_visual_odometry.cpp)
+target_include_directories(orb_vo_lib PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+  ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(orb_vo_lib ${OpenCV_LIBS} Eigen3::Eigen)
 
 add_executable(odom src/odom.cpp)
 ament_target_dependencies(odom rclcpp sensor_msgs nav_msgs geometry_msgs tf2 tf2_ros tf2_geometry_msgs)
@@ -31,17 +39,22 @@ ament_target_dependencies(trajectory_generator rclcpp geometry_msgs nav_msgs rcl
 add_executable(path_follower src/path_follower.cpp)
 ament_target_dependencies(path_follower rclcpp geometry_msgs nav_msgs rclcpp_action tf2_geometry_msgs)
 
+add_executable(orb_vo src/orb_vo_node.cpp)
+target_link_libraries(orb_vo orb_vo_lib)
+ament_target_dependencies(orb_vo
+  rclcpp sensor_msgs nav_msgs geometry_msgs tf2 tf2_ros cv_bridge)
+
 # Interface generation
 rosidl_generate_interfaces(${PROJECT_NAME}
   "action/FollowPath.action"
   DEPENDENCIES nav_msgs
 )
 
-rosidl_target_interfaces(trajectory_generator
+rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
-rosidl_target_interfaces(path_follower
-  ${PROJECT_NAME} "rosidl_typesupport_cpp")
+target_link_libraries(trajectory_generator "${cpp_typesupport_target}")
+target_link_libraries(path_follower "${cpp_typesupport_target}")
 
 install(
   PROGRAMS src/stereo_vo_node.py
@@ -55,8 +68,14 @@ install(
 
 # Install files
 install(
-  DIRECTORY action src launch config worlds models urdf rviz
+  DIRECTORY action src launch include config worlds models urdf rviz
   DESTINATION share/${PROJECT_NAME}
+)
+
+install(TARGETS orb_vo_lib
+  LIBRARY DESTINATION lib
+  ARCHIVE DESTINATION lib
+  RUNTIME DESTINATION bin
 )
 
 install(TARGETS
@@ -64,6 +83,7 @@ install(TARGETS
   drive_robot_stamped
   trajectory_generator
   path_follower
+  orb_vo
   DESTINATION lib/${PROJECT_NAME}
 )
 
