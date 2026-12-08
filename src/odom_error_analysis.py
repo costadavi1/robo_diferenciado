@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Compares 2 odometries against the ground truth from a ROS 2 bag.
+Compares one or more odometries against the ground truth from a ROS 2 bag.
 
 Usage:
-    python3 compare_simple.py test1
-    python3 compare_simple.py test1 --storage mcap
+    python3 odom_error_analysis.py test1
+    python3 odom_error_analysis.py test1 --storage mcap
 """
 import argparse
 
@@ -62,63 +62,99 @@ def rmse(v):
     return float(np.sqrt(np.mean(np.square(v))))
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('bag')
-    ap.add_argument('--storage', default='sqlite3', help='sqlite3 or mcap')
-    ap.add_argument('--gt', default='/gz/diff_drive/odometry')
-    ap.add_argument('--est', nargs=2, default=['/odom', '/stereo_vo/odom'])
-    ap.add_argument('--bag-time', action='store_true',
-                    help='use bag recording time instead of header.stamp')
-    args = ap.parse_args()
+def evaluate(bag, gt_topic, est_topics, storage='sqlite3', bag_time=False):
+    """Computes the metrics of each estimator against the GT.
 
-    data = read_bag(args.bag, [args.gt] + args.est, args.storage, args.bag_time)
-    for name, d in data.items():
-        if len(d) == 0:
-            raise SystemExit(f'No messages in {name}')
-        print(f'{name:<25} {len(d):>6} msgs | t = [{d[0, 0]:.3f}, {d[-1, 0]:.3f}]')
+    Returns (data, total_dist, results, curves):
+      data        {topic: Nx4 (t, x, y, yaw)} as read from the bag
+      total_dist  distance traveled according to the GT (m)
+      results     list of dicts with keys estimator, n_msgs, ate_rmse_m,
+                  yaw_rmse_deg, final_err_m, drift_pct (NaN when no data)
+      curves      {topic: Mx3 (x, y, yaw) aligned estimate} for plotting
+    """
+    data = read_bag(bag, [gt_topic] + list(est_topics), storage, bag_time)
+    gt = data[gt_topic]
+    if len(gt) < 2:
+        raise RuntimeError(f'No ground truth messages in {gt_topic}')
+    total_dist = float(np.sum(np.linalg.norm(np.diff(gt[:, 1:3], axis=0), axis=1)))
 
-    gt = data[args.gt]
-    total_dist = np.sum(np.linalg.norm(np.diff(gt[:, 1:3], axis=0), axis=1))
-
-    plt.figure(figsize=(7, 7))
-    plt.plot(gt[:, 1], gt[:, 2], 'k-', lw=2, label='ground truth')
-
-    results = []
-    for name in args.est:
+    results, curves = [], {}
+    nan = float('nan')
+    for name in est_topics:
         e = data[name]
-        e = e[(e[:, 0] >= gt[0, 0]) & (e[:, 0] <= gt[-1, 0])]  # only where GT exists
-        if len(e) < 2:
-            raise SystemExit(f'{name} does not overlap in time with the GT. '
-                             'Compare the time ranges above (try --bag-time).')
-        gt_i = interpolate(gt, e[:, 0])
-        aligned = align_first_pose(e[:, 1:], gt_i)
+        row = dict(estimator=name, n_msgs=len(e), ate_rmse_m=nan,
+                   yaw_rmse_deg=nan, final_err_m=nan, drift_pct=nan)
+        if len(e):
+            e = e[(e[:, 0] >= gt[0, 0]) & (e[:, 0] <= gt[-1, 0])]  # only where GT exists
+        if len(e) >= 2:
+            gt_i = interpolate(gt, e[:, 0])
+            aligned = align_first_pose(e[:, 1:], gt_i)
+            pos_err = np.linalg.norm(aligned[:, :2] - gt_i[:, :2], axis=1)
+            yaw_err = wrap(aligned[:, 2] - gt_i[:, 2])
+            row.update(ate_rmse_m=rmse(pos_err),
+                       yaw_rmse_deg=float(np.degrees(rmse(yaw_err))),
+                       final_err_m=float(pos_err[-1]),
+                       drift_pct=float(100 * pos_err[-1] / max(total_dist, 1e-9)))
+            curves[name] = aligned
+        results.append(row)
+    return data, total_dist, results, curves
 
-        pos_err = np.linalg.norm(aligned[:, :2] - gt_i[:, :2], axis=1)
-        yaw_err = wrap(aligned[:, 2] - gt_i[:, 2])
 
-        results.append((name,
-                        rmse(pos_err),                      # ATE RMSE (m)
-                        np.degrees(rmse(yaw_err)),          # yaw RMSE (deg)
-                        pos_err[-1],                        # final error (m)
-                        100 * pos_err[-1] / total_dist))    # drift (%)
+def plot_trajectories(gt, curves, title, save_path=None, show=True):
+    if not show:
+        plt.switch_backend('Agg')
+    fig = plt.figure(figsize=(7, 7))
+    plt.plot(gt[:, 1], gt[:, 2], 'k-', lw=2, label='ground truth')
+    for name, aligned in curves.items():
         plt.plot(aligned[:, 0], aligned[:, 1], label=name)
-
-    print(f'\nDistance traveled (GT): {total_dist:.2f} m\n')
-    print(f'{"estimator":<20}{"ATE RMSE (m)":>14}{"yaw RMSE (deg)":>16}'
-          f'{"final error (m)":>17}{"drift (%)":>11}')
-    for name, ate, yaw, final, drift in results:
-        print(f'{name:<20}{ate:>14.3f}{yaw:>16.2f}{final:>17.3f}{drift:>11.2f}')
-
     plt.axis('equal')
     plt.grid(True)
     plt.xlabel('x (m)')
     plt.ylabel('y (m)')
     plt.legend()
-    plt.title('Trajectories (aligned at the 1st pose)')
-    plt.show()
+    plt.title(title)
+    if save_path:
+        fig.savefig(save_path, dpi=150, bbox_inches='tight')
+    if show:
+        plt.show()
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('bag')
+    ap.add_argument('--storage', default='sqlite3', help='sqlite3 or mcap')
+    ap.add_argument('--gt', default='/gz/diff_drive/odometry')
+    ap.add_argument('--est', nargs='+', default=['/odom', '/stereo_vo/odom'],
+                    help='one or more estimator topics')
+    ap.add_argument('--bag-time', action='store_true',
+                    help='use bag recording time instead of header.stamp')
+    ap.add_argument('--save-plot', help='save the trajectory plot to this file')
+    ap.add_argument('--no-show', action='store_true', help='do not open the plot window')
+    args = ap.parse_args()
+
+    data, total_dist, results, curves = evaluate(
+        args.bag, args.gt, args.est, args.storage, args.bag_time)
+    for name, d in data.items():
+        if len(d) == 0:
+            print(f'{name:<25}      0 msgs')
+        else:
+            print(f'{name:<25} {len(d):>6} msgs | t = [{d[0, 0]:.3f}, {d[-1, 0]:.3f}]')
+    for r in results:
+        if r['n_msgs'] and np.isnan(r['ate_rmse_m']):
+            print(f'WARNING: {r["estimator"]} does not overlap in time with the GT. '
+                  'Compare the time ranges above (try --bag-time).')
+
+    print(f'\nDistance traveled (GT): {total_dist:.2f} m\n')
+    print(f'{"estimator":<20}{"ATE RMSE (m)":>14}{"yaw RMSE (deg)":>16}'
+          f'{"final error (m)":>17}{"drift (%)":>11}')
+    for r in results:
+        print(f'{r["estimator"]:<20}{r["ate_rmse_m"]:>14.3f}{r["yaw_rmse_deg"]:>16.2f}'
+              f'{r["final_err_m"]:>17.3f}{r["drift_pct"]:>11.2f}')
+
+    plot_trajectories(data[args.gt], curves, 'Trajectories (aligned at the 1st pose)',
+                      args.save_plot, show=not args.no_show)
 
 
 if __name__ == '__main__':
     main()
-    
