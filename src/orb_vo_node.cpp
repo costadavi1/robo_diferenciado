@@ -101,6 +101,9 @@ public:
     c.max_translation = declare_parameter<double>("tracking.max_translation", c.max_translation);
     c.max_rotation_deg = declare_parameter<double>("tracking.max_rotation_deg", c.max_rotation_deg);
     c.max_failed_frames = declare_parameter<int>("tracking.max_failed_frames", c.max_failed_frames);
+    c.kf_min_translation = declare_parameter<double>("tracking.kf_min_translation", c.kf_min_translation);
+    c.kf_min_rotation_deg = declare_parameter<double>("tracking.kf_min_rotation_deg", c.kf_min_rotation_deg);
+    c.kf_min_inlier_ratio = declare_parameter<double>("tracking.kf_min_inlier_ratio", c.kf_min_inlier_ratio);
     vo_ = std::make_unique<orb_vo::ORBVisualOdometry>(c);
 
     if (use_params_intrinsics_) {
@@ -114,9 +117,9 @@ public:
       }
     }
 
-    odom_pub_ = create_publisher<nav_msgs::msg::Odometry>("vo/odometry", 10);
-    path_pub_ = create_publisher<nav_msgs::msg::Path>("vo/path", 10);
-    debug_pub_ = create_publisher<Image>("vo/debug_image", 1);
+    odom_pub_ = create_publisher<nav_msgs::msg::Odometry>("orb_vo/odometry", 10);
+    path_pub_ = create_publisher<nav_msgs::msg::Path>("orb_vo/path", 10);
+    debug_pub_ = create_publisher<Image>("orb_vo/debug_image", 1);
     tf_broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
     path_.header.frame_id = odom_frame_;
 

@@ -39,6 +39,12 @@ struct StereoVoConfig
 
   // Re-seed the reference frame after this many consecutive failures
   int max_failed_frames = 3;
+
+  // Keyframe policy: poses are estimated against a reference (keyframe) that is kept until the
+  // view has changed enough. This avoids accumulating tiny per-frame errors (rotation drift).
+  double kf_min_translation = 0.10;   // m
+  double kf_min_rotation_deg = 4.0;
+  double kf_min_inlier_ratio = 0.3;   // new keyframe if inliers < ratio * keyframe landmarks
 };
 
 struct VoResult
@@ -49,6 +55,7 @@ struct VoResult
   int n_landmarks = 0;   // keypoints with valid stereo depth
   int n_matches = 0;     // previous landmarks matched in current left image
   int n_inliers = 0;     // PnP RANSAC inliers
+  bool new_keyframe = false;
 };
 
 /// Stereo visual odometry on a rectified pair: ORB + stereo triangulation + PnP (metric scale).
@@ -97,6 +104,7 @@ private:
   int failed_frames_ = 0;
 
   Eigen::Isometry3d T_w_c_ = Eigen::Isometry3d::Identity();
+  Eigen::Isometry3d T_w_kf_ = Eigen::Isometry3d::Identity();
   std::vector<cv::Point2f> vis_prev_px_, vis_cur_px_;
 };
 

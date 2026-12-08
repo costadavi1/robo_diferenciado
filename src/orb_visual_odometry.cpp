@@ -68,6 +68,7 @@ void ORBVisualOdometry::reset()
   prev_ = Frame();
   failed_frames_ = 0;
   T_w_c_.setIdentity();
+  T_w_kf_.setIdentity();
   vis_prev_px_.clear();
   vis_cur_px_.clear();
 }
@@ -170,6 +171,7 @@ VoResult ORBVisualOdometry::process(const cv::Mat & left, const cv::Mat & right)
   if (!has_prev_) {
     if (cur_usable) {
       prev_ = std::move(cur);
+      T_w_kf_ = T_w_c_;
       has_prev_ = true;
       res.initialized = true;
     }
@@ -196,6 +198,7 @@ VoResult ORBVisualOdometry::process(const cv::Mat & left, const cv::Mat & right)
 
   // 4. PnP + RANSAC (3D previous landmarks -> 2D current pixels), metric pose
   bool ok = false;
+  bool need_kf = false;
   if (res.n_matches >= cfg_.min_inliers) {
     const cv::Mat & Km = K_cv_;
     cv::Mat rvec, tvec;
@@ -217,29 +220,42 @@ VoResult ORBVisualOdometry::process(const cv::Mat & left, const cv::Mat & right)
         cv::solvePnPRefineLM(obj_in, img_in, Km, cv::noArray(), rvec, tvec);
       }
 
-      const double trans = cv::norm(tvec);
-      const double angle_deg = cv::norm(rvec) * 180.0 / CV_PI;
-      if (trans <= cfg_.max_translation && angle_deg <= cfg_.max_rotation_deg) {
-        // x_cur = R * x_prev + t   (rvec is an axis-angle vector)
-        const Eigen::Vector3d rv(rvec.at<double>(0), rvec.at<double>(1), rvec.at<double>(2));
-        Eigen::Isometry3d T_cur_prev = Eigen::Isometry3d::Identity();
-        if (rv.norm() > 1e-12) {
-          T_cur_prev.linear() = Eigen::AngleAxisd(rv.norm(), rv.normalized()).toRotationMatrix();
-        }
-        T_cur_prev.translation() =
-          Eigen::Vector3d(tvec.at<double>(0), tvec.at<double>(1), tvec.at<double>(2));
+      // x_cur = R * x_kf + t   (rvec is an axis-angle vector; kf = reference landmark frame)
+      const Eigen::Vector3d rv(rvec.at<double>(0), rvec.at<double>(1), rvec.at<double>(2));
+      Eigen::Isometry3d T_cur_kf = Eigen::Isometry3d::Identity();
+      if (rv.norm() > 1e-12) {
+        T_cur_kf.linear() = Eigen::AngleAxisd(rv.norm(), rv.normalized()).toRotationMatrix();
+      }
+      T_cur_kf.translation() =
+        Eigen::Vector3d(tvec.at<double>(0), tvec.at<double>(1), tvec.at<double>(2));
 
-        T_w_c_ = T_w_c_ * T_cur_prev.inverse();
-        // keep the accumulated rotation orthonormal
-        T_w_c_.linear() = Eigen::Quaterniond(T_w_c_.linear()).normalized().toRotationMatrix();
 
+      Eigen::Isometry3d T_new = T_w_kf_ * T_cur_kf.inverse();
+      T_new.linear() = Eigen::Quaterniond(T_new.linear()).normalized().toRotationMatrix();
+
+      // Per-frame sanity check against the last accepted pose (looser after failures)
+      const Eigen::Isometry3d delta = T_w_c_.inverse() * T_new;
+      const double scale = 1.0 + failed_frames_;
+      const double d_trans = delta.translation().norm();
+      const double d_rot_deg = std::abs(Eigen::AngleAxisd(delta.linear()).angle()) * 180.0 / CV_PI;
+      if (d_trans <= cfg_.max_translation * scale && d_rot_deg <= cfg_.max_rotation_deg * scale) {
+        T_w_c_ = T_new;
         res.n_inliers = static_cast<int>(inl.size());
+
         vis_prev_px_.clear();
         vis_cur_px_.clear();
         for (int k : inl) {
           vis_prev_px_.push_back(prev_.px[prev_idx[k]]);
           vis_cur_px_.push_back(img[k]);
         }
+
+        // New keyframe when the view changed enough or tracking quality dropped
+        const int inl_floor = std::max(
+          2 * cfg_.min_inliers,
+          static_cast<int>(cfg_.kf_min_inlier_ratio * static_cast<double>(prev_.pts3d.size())));
+        need_kf = T_cur_kf.translation().norm() > cfg_.kf_min_translation ||
+          rv.norm() * 180.0 / CV_PI > cfg_.kf_min_rotation_deg ||
+          res.n_inliers < inl_floor;
         ok = true;
       }
     }
@@ -248,13 +264,17 @@ VoResult ORBVisualOdometry::process(const cv::Mat & left, const cv::Mat & right)
   // 5. Update reference
   if (ok) {
     failed_frames_ = 0;
-    if (cur_usable) {
+    if (need_kf && cur_usable) {
       prev_ = std::move(cur);
+      T_w_kf_ = T_w_c_;
+      res.new_keyframe = true;
     }
   } else {
     ++failed_frames_;
     if (failed_frames_ > cfg_.max_failed_frames && cur_usable) {
-      prev_ = std::move(cur);   // re-seed, pose is held
+      prev_ = std::move(cur);   // re-seed: pose is held, assume the camera did not move
+      T_w_kf_ = T_w_c_;
+      res.new_keyframe = true;
       failed_frames_ = 0;
     }
   }
