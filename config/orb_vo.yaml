@@ -12,7 +12,7 @@ orb_visual_odometry:
     max_path_length: 5000
 
     extrinsics:
-      xyz: [0.15, 0.06, 0.22]
+      xyz: [0.15, 0.12, 0.22]   # left camera in base_link (same as stereo_vo cam_xyz)
       rpy: [0.0, -0.35, 0.0]
       camera_link_is_gazebo: true   # camera link is x-
 
