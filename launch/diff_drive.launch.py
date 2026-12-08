@@ -153,6 +153,16 @@ def generate_launch_description():
         ]
     )
 
+    # Gazebo's camera <noise> has no effect here, so the noise is added in ROS:
+    # /stereo/*/image_clean (bridge) -> camera_noise -> /stereo/*/image_raw
+    camera_noise = Node(
+        package='robo_diferenciado',
+        executable='camera_noise',
+        output='screen',
+        parameters=[{'stddev': ParameterValue(LaunchConfiguration('camera_noise'),
+                                              value_type=float)}]
+    )
+
     delay_joint_state_broadcaster_after_robot_controller_spawner = RegisterEventHandler(
         event_handler=OnProcessExit(
             target_action=diff_drive_controller_spawner,
@@ -161,6 +171,14 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('world', default_value='depot.sdf',
+                              description='World file, relative to the worlds/ folder '
+                                          '(e.g. eval/eval_textured.sdf).'),
+        DeclareLaunchArgument('camera_noise', default_value='0.007',
+                              description='Std. dev. of the Gaussian camera noise '
+                                          '(normalized intensity [0, 1]; 0 disables it).'),
+        DeclareLaunchArgument('gz_args_extra', default_value='',
+                              description='Extra Gazebo arguments, e.g. "-s --headless-rendering".'),
         gz_sim,
         gazebo_spawn_robot,
         robot_state_publisher,
@@ -168,6 +186,7 @@ def generate_launch_description():
                               description='Open RViz.'),
         rviz,
         bridge,
+        camera_noise,
         odom_node,
         diff_drive_controller_spawner,
         delay_joint_state_broadcaster_after_robot_controller_spawner,

@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.8)
 project(robo_diferenciado)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
@@ -38,6 +41,9 @@ ament_target_dependencies(trajectory_generator rclcpp geometry_msgs nav_msgs rcl
 
 add_executable(path_follower src/path_follower.cpp)
 ament_target_dependencies(path_follower rclcpp geometry_msgs nav_msgs rclcpp_action tf2_geometry_msgs)
+
+add_executable(camera_noise src/camera_noise.cpp)
+ament_target_dependencies(camera_noise rclcpp sensor_msgs)
 
 add_executable(orb_vo src/orb_vo_node.cpp)
 target_link_libraries(orb_vo orb_vo_lib)
@@ -80,6 +86,7 @@ install(TARGETS orb_vo_lib
 
 install(TARGETS
   odom
+  camera_noise
   drive_robot_stamped
   trajectory_generator
   path_follower

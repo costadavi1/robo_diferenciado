@@ -15,7 +15,7 @@
   gz_type_name: "gz.msgs.Odometry"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/stereo/left/image_raw"
+- ros_topic_name: "/stereo/left/image_clean"   # noise added by camera_noise -> /stereo/left/image_raw
   gz_topic_name: "/stereo/left/image_raw"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "ignition.msgs.Image"
@@ -27,7 +27,7 @@
   gz_type_name: "ignition.msgs.CameraInfo"
   direction: GZ_TO_ROS
 
-- ros_topic_name: "/stereo/right/image_raw"
+- ros_topic_name: "/stereo/right/image_clean"  # noise added by camera_noise -> /stereo/right/image_raw
   gz_topic_name: "/stereo/right/image_raw"
   ros_type_name: "sensor_msgs/msg/Image"
   gz_type_name: "ignition.msgs.Image"
