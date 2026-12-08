@@ -192,25 +192,40 @@ private:
 
         // Point 2: (1,0) - Forward
         auto pose2 = geometry_msgs::msg::PoseStamped();
-        pose2.pose.position.x = 1.0;
+        pose2.pose.position.x = 3.0;
         pose2.pose.position.y = 0.0;
         goal_msg.path.poses.push_back(pose2);
 
         // Point 3: (1,1) - Left
         auto pose3 = geometry_msgs::msg::PoseStamped();
-        pose3.pose.position.x = 1.0;
-        pose3.pose.position.y = 1.0;
+        pose3.pose.position.x = 3.0;
+        pose3.pose.position.y = 7.0;
         goal_msg.path.poses.push_back(pose3);
 
         auto pose4 = geometry_msgs::msg::PoseStamped();
-        pose4.pose.position.x = 2.0;
-        pose4.pose.position.y = 1.0;
+        pose4.pose.position.x = -2.0;
+        pose4.pose.position.y = 7.0;
         goal_msg.path.poses.push_back(pose4);
 
         auto pose5 = geometry_msgs::msg::PoseStamped();
-        pose5.pose.position.x = 2.0;
-        pose5.pose.position.y = 2.0;
+        pose5.pose.position.x = -2.0;
+        pose5.pose.position.y = 3.0;
         goal_msg.path.poses.push_back(pose5);
+
+        auto pose6 = geometry_msgs::msg::PoseStamped();
+        pose6.pose.position.x = 2.0;
+        pose6.pose.position.y = 3.0;
+        goal_msg.path.poses.push_back(pose6);
+
+        auto pose7 = geometry_msgs::msg::PoseStamped();
+        pose7.pose.position.x = 2.0;
+        pose7.pose.position.y = -3.0;
+        goal_msg.path.poses.push_back(pose7);
+
+        auto pose8 = geometry_msgs::msg::PoseStamped();
+        pose8.pose.position.x = -4.0;
+        pose8.pose.position.y = -3.0;
+        goal_msg.path.poses.push_back(pose8);
 
         auto smooth_path = generateSpline(goal_msg.path.poses, 20);
 

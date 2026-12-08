@@ -22,7 +22,7 @@ public:
   {
     using namespace std::placeholders;
     this->declare_parameter("lookahead_distance", 0.2);
-    this->declare_parameter("speed_limit", 0.2);
+    this->declare_parameter("speed_limit", 0.4);
     lookahead_distance_ = this->get_parameter("lookahead_distance").as_double();
     speed_limit_ = this->get_parameter("speed_limit").as_double();
 
@@ -141,7 +141,7 @@ private:
           RCLCPP_DEBUG(this->get_logger(), "Lookahead Point: x=%.2f, y=%.2f", lookahead_x, lookahead_y);
 
           // Simple pure pursuit control law (for demonstration)
-          double k_linear = 0.5;  // Gain for linear velocity
+          double k_linear = 1.0;  // Gain for linear velocity
           double k_angular = 1.0; // Gain for angular velocity
 
           double speed_signal = k_linear * distance_to_intermediate;
