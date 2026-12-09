@@ -13,36 +13,31 @@ class OdomNode : public rclcpp::Node
 {
 public:
   OdomNode()
-      : Node("odom_node")
+  : Node("odom_node")
   {
     this->declare_parameter("wheel_radius", 0.0);
     wheel_radius_ = this->get_parameter("wheel_radius").as_double();
-    
+
     this->declare_parameter("wheel_separation", 0.0);
     wheel_separation_ = this->get_parameter("wheel_separation").as_double();
 
-    last_time_ = this->now();
-
     subscription_ = this->create_subscription<sensor_msgs::msg::JointState>(
-        "joint_states", 10, std::bind(&OdomNode::topic_callback, this, _1));
-      
+      "joint_states", 10, std::bind(&OdomNode::topic_callback, this, _1));
+
     odom_pub_ = this->create_publisher<nav_msgs::msg::Odometry>("odom", 10);
   }
 
 private:
-  void topic_callback(const sensor_msgs::msg::JointState &msg)
+  void topic_callback(const sensor_msgs::msg::JointState & msg)
   {
     static int idx_left = -1, idx_right = -1;
 
-    if (idx_left < 0 || idx_right < 0)
-    {
-      for (size_t i = 0; i < msg.name.size(); i++)
-      {
-        if (msg.name[i] == "left_wheel_joint") idx_left = i;
-        if (msg.name[i] == "right_wheel_joint") idx_right = i;
+    if (idx_left < 0 || idx_right < 0) {
+      for (size_t i = 0; i < msg.name.size(); i++) {
+        if (msg.name[i] == "left_wheel_joint") {idx_left = i;}
+        if (msg.name[i] == "right_wheel_joint") {idx_right = i;}
       }
-      if (idx_left < 0 || idx_right < 0)
-      {
+      if (idx_left < 0 || idx_right < 0) {
         RCLCPP_WARN(this->get_logger(), "'left_wheel_joint' e 'right_wheel_joint' not found!");
         return;
       }
@@ -50,6 +45,15 @@ private:
 
     double left_pos = msg.position[idx_left];
     double right_pos = msg.position[idx_right];
+
+    rclcpp::Time current_time(msg.header.stamp, RCL_ROS_TIME);
+    if (!initialized_) {
+      last_left_pos_ = left_pos;
+      last_right_pos_ = right_pos;
+      last_time_ = current_time;
+      initialized_ = true;
+      return;
+    }
 
     double dphi_left = left_pos - last_left_pos_;
     double dphi_right = right_pos - last_right_pos_;
@@ -63,10 +67,9 @@ private:
     double ds = (ds_right + ds_left) / 2.0;
     double dtheta = (ds_right - ds_left) / wheel_separation_;
 
-    rclcpp::Time current_time = this->now();
     double dt = (current_time - last_time_).seconds();
     last_time_ = current_time;
-    
+
     double theta_mid = theta_ + dtheta / 2.0;
 
     x_ += ds * cos(theta_mid);
@@ -90,11 +93,13 @@ private:
     odom_msg.pose.pose.orientation.w = q.w();
 
     // Velocidades estimadas
-    odom_msg.twist.twist.linear.x = ds / dt;
-    odom_msg.twist.twist.angular.z = dtheta / dt;
+    if (dt > 0.0) {
+      odom_msg.twist.twist.linear.x = ds / dt;
+      odom_msg.twist.twist.angular.z = dtheta / dt;
+    }
 
     odom_pub_->publish(odom_msg);
-    
+
   }
 
   double wheel_radius_, wheel_separation_;
@@ -102,15 +107,15 @@ private:
   double last_left_pos_ = 0.0;
   double last_right_pos_ = 0.0;
   double x_ = 0.0, y_ = 0.0, theta_ = 0.0;
-  
-  rclcpp::Clock::SharedPtr clock_;
-  rclcpp::Time last_time_;
+
+  bool initialized_ = false;
+  rclcpp::Time last_time_{0, 0, RCL_ROS_TIME};
 
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr odom_pub_;
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr subscription_;
 };
 
-int main(int argc, char *argv[])
+int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
   rclcpp::spin(std::make_shared<OdomNode>());
