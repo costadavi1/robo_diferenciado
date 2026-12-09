@@ -1,0 +1,13 @@
+[INFO] [1796820980.526322033] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796820980.527587647] [rosbag2_storage]: Opened database '/home/davi/mestrado_final/results/eval_20261209_094835/repetitive_run1/bag/bag_0.db3' for READ_WRITE.
+[INFO] [1796820980.528333566] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796820980.528344823] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796820980.530486203] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796820980.531032668] [rosbag2_recorder]: Subscribed to topic '/gz/diff_drive/odometry'
+[INFO] [1796820980.531097198] [rosbag2_recorder]: Recording...
+[INFO] [1796820980.632461443] [rosbag2_recorder]: Subscribed to topic '/stereo_vo/odom'
+[INFO] [1796820981.537882525] [rosbag2_recorder]: Subscribed to topic '/orb_vo/odometry'
+[INFO] [1796820981.537929910] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1796821140.330014125] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796821140.330940637] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796821140.331169376] [rosbag2_recorder]: Recording stopped

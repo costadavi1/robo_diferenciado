@@ -1,0 +1,5 @@
+[INFO] [1796821152.662883936] [orb_visual_odometry]: Stereo ORB VO started (/stereo/left/image_raw, /stereo/right/image_raw)
+[INFO] [1796821152.871081183] [orb_visual_odometry]: Camera ready: fx=381.5 fy=381.5 cx=320.0 cy=240.0 baseline=0.1200 m
+[WARN] [1796821160.064480245] [orb_visual_odometry]: Tracking lost (matches=0, landmarks=1267)
+[INFO] [1796821321.851106180] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2run]: Segmentation fault

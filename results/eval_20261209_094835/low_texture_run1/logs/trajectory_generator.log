@@ -1,0 +1,295 @@
+[INFO] [1796820804.956815552] [trajectory_generator_node]: Control Points: (-0.30, 0.00)
+[INFO] [1796820804.956963469] [trajectory_generator_node]: Control Points: (0.00, 0.00)
+[INFO] [1796820804.956969979] [trajectory_generator_node]: Control Points: (3.00, 0.00)
+[INFO] [1796820804.956973770] [trajectory_generator_node]: Control Points: (3.00, 7.00)
+[INFO] [1796820804.956977732] [trajectory_generator_node]: Control Points: (-2.00, 7.00)
+[INFO] [1796820804.956981527] [trajectory_generator_node]: Control Points: (-2.00, 3.00)
+[INFO] [1796820804.956985108] [trajectory_generator_node]: Control Points: (2.00, 3.00)
+[INFO] [1796820804.956988778] [trajectory_generator_node]: Control Points: (2.00, -3.00)
+[INFO] [1796820804.956993619] [trajectory_generator_node]: Control Points: (-4.00, -3.00)
+[INFO] [1796820804.956997396] [trajectory_generator_node]: Control Points: (-4.60, -3.00)
+[INFO] [1796820804.957314972] [trajectory_generator_node]: Smooth Path Point: (0.00, 0.00)
+[INFO] [1796820804.957320692] [trajectory_generator_node]: Smooth Path Point: (0.08, -0.00)
+[INFO] [1796820804.957325483] [trajectory_generator_node]: Smooth Path Point: (0.18, -0.02)
+[INFO] [1796820804.957329603] [trajectory_generator_node]: Smooth Path Point: (0.30, -0.03)
+[INFO] [1796820804.957333484] [trajectory_generator_node]: Smooth Path Point: (0.44, -0.06)
+[INFO] [1796820804.957337639] [trajectory_generator_node]: Smooth Path Point: (0.59, -0.08)
+[INFO] [1796820804.957341556] [trajectory_generator_node]: Smooth Path Point: (0.75, -0.11)
+[INFO] [1796820804.957345495] [trajectory_generator_node]: Smooth Path Point: (0.91, -0.14)
+[INFO] [1796820804.957349489] [trajectory_generator_node]: Smooth Path Point: (1.09, -0.17)
+[INFO] [1796820804.957353966] [trajectory_generator_node]: Smooth Path Point: (1.27, -0.20)
+[INFO] [1796820804.957358047] [trajectory_generator_node]: Smooth Path Point: (1.45, -0.23)
+[INFO] [1796820804.957361825] [trajectory_generator_node]: Smooth Path Point: (1.64, -0.25)
+[INFO] [1796820804.957365515] [trajectory_generator_node]: Smooth Path Point: (1.82, -0.26)
+[INFO] [1796820804.957369243] [trajectory_generator_node]: Smooth Path Point: (2.00, -0.27)
+[INFO] [1796820804.957372950] [trajectory_generator_node]: Smooth Path Point: (2.18, -0.27)
+[INFO] [1796820804.957376684] [trajectory_generator_node]: Smooth Path Point: (2.34, -0.25)
+[INFO] [1796820804.957380497] [trajectory_generator_node]: Smooth Path Point: (2.50, -0.23)
+[INFO] [1796820804.957384945] [trajectory_generator_node]: Smooth Path Point: (2.65, -0.20)
+[INFO] [1796820804.957388976] [trajectory_generator_node]: Smooth Path Point: (2.78, -0.15)
+[INFO] [1796820804.957392683] [trajectory_generator_node]: Smooth Path Point: (2.90, -0.08)
+[INFO] [1796820804.957396429] [trajectory_generator_node]: Smooth Path Point: (3.00, 0.00)
+[INFO] [1796820804.957400219] [trajectory_generator_node]: Smooth Path Point: (3.13, 0.17)
+[INFO] [1796820804.957404001] [trajectory_generator_node]: Smooth Path Point: (3.25, 0.39)
+[INFO] [1796820804.957407851] [trajectory_generator_node]: Smooth Path Point: (3.36, 0.66)
+[INFO] [1796820804.957411753] [trajectory_generator_node]: Smooth Path Point: (3.46, 0.98)
+[INFO] [1796820804.957415705] [trajectory_generator_node]: Smooth Path Point: (3.54, 1.33)
+[INFO] [1796820804.957419529] [trajectory_generator_node]: Smooth Path Point: (3.61, 1.72)
+[INFO] [1796820804.957423493] [trajectory_generator_node]: Smooth Path Point: (3.66, 2.13)
+[INFO] [1796820804.957427194] [trajectory_generator_node]: Smooth Path Point: (3.71, 2.56)
+[INFO] [1796820804.957430931] [trajectory_generator_node]: Smooth Path Point: (3.73, 3.00)
+[INFO] [1796820804.957434657] [trajectory_generator_node]: Smooth Path Point: (3.75, 3.45)
+[INFO] [1796820804.957438368] [trajectory_generator_node]: Smooth Path Point: (3.74, 3.90)
+[INFO] [1796820804.957442161] [trajectory_generator_node]: Smooth Path Point: (3.73, 4.34)
+[INFO] [1796820804.957449628] [trajectory_generator_node]: Smooth Path Point: (3.69, 4.77)
+[INFO] [1796820804.957458059] [trajectory_generator_node]: Smooth Path Point: (3.65, 5.19)
+[INFO] [1796820804.957463694] [trajectory_generator_node]: Smooth Path Point: (3.58, 5.59)
+[INFO] [1796820804.957484398] [trajectory_generator_node]: Smooth Path Point: (3.50, 5.95)
+[INFO] [1796820804.957490203] [trajectory_generator_node]: Smooth Path Point: (3.40, 6.28)
+[INFO] [1796820804.957495170] [trajectory_generator_node]: Smooth Path Point: (3.28, 6.57)
+[INFO] [1796820804.957500302] [trajectory_generator_node]: Smooth Path Point: (3.15, 6.81)
+[INFO] [1796820804.957505944] [trajectory_generator_node]: Smooth Path Point: (3.00, 7.00)
+[INFO] [1796820804.957511529] [trajectory_generator_node]: Smooth Path Point: (2.85, 7.13)
+[INFO] [1796820804.957517333] [trajectory_generator_node]: Smooth Path Point: (2.66, 7.24)
+[INFO] [1796820804.957523009] [trajectory_generator_node]: Smooth Path Point: (2.45, 7.34)
+[INFO] [1796820804.957528649] [trajectory_generator_node]: Smooth Path Point: (2.21, 7.42)
+[INFO] [1796820804.957534738] [trajectory_generator_node]: Smooth Path Point: (1.95, 7.49)
+[INFO] [1796820804.957540208] [trajectory_generator_node]: Smooth Path Point: (1.67, 7.55)
+[INFO] [1796820804.957545741] [trajectory_generator_node]: Smooth Path Point: (1.38, 7.59)
+[INFO] [1796820804.957551417] [trajectory_generator_node]: Smooth Path Point: (1.08, 7.62)
+[INFO] [1796820804.957556963] [trajectory_generator_node]: Smooth Path Point: (0.77, 7.63)
+[INFO] [1796820804.957562746] [trajectory_generator_node]: Smooth Path Point: (0.46, 7.63)
+[INFO] [1796820804.957568631] [trajectory_generator_node]: Smooth Path Point: (0.15, 7.62)
+[INFO] [1796820804.957574060] [trajectory_generator_node]: Smooth Path Point: (-0.16, 7.60)
+[INFO] [1796820804.957578068] [trajectory_generator_node]: Smooth Path Point: (-0.46, 7.56)
+[INFO] [1796820804.957581817] [trajectory_generator_node]: Smooth Path Point: (-0.74, 7.52)
+[INFO] [1796820804.957585545] [trajectory_generator_node]: Smooth Path Point: (-1.01, 7.46)
+[INFO] [1796820804.957589314] [trajectory_generator_node]: Smooth Path Point: (-1.26, 7.39)
+[INFO] [1796820804.957592911] [trajectory_generator_node]: Smooth Path Point: (-1.49, 7.31)
+[INFO] [1796820804.957596502] [trajectory_generator_node]: Smooth Path Point: (-1.69, 7.22)
+[INFO] [1796820804.957600167] [trajectory_generator_node]: Smooth Path Point: (-1.86, 7.11)
+[INFO] [1796820804.957603805] [trajectory_generator_node]: Smooth Path Point: (-2.00, 7.00)
+[INFO] [1796820804.957607454] [trajectory_generator_node]: Smooth Path Point: (-2.10, 6.88)
+[INFO] [1796820804.957611244] [trajectory_generator_node]: Smooth Path Point: (-2.19, 6.73)
+[INFO] [1796820804.957617437] [trajectory_generator_node]: Smooth Path Point: (-2.27, 6.57)
+[INFO] [1796820804.957622821] [trajectory_generator_node]: Smooth Path Point: (-2.33, 6.38)
+[INFO] [1796820804.957636488] [trajectory_generator_node]: Smooth Path Point: (-2.39, 6.17)
+[INFO] [1796820804.957643061] [trajectory_generator_node]: Smooth Path Point: (-2.44, 5.95)
+[INFO] [1796820804.957647086] [trajectory_generator_node]: Smooth Path Point: (-2.47, 5.72)
+[INFO] [1796820804.957650810] [trajectory_generator_node]: Smooth Path Point: (-2.50, 5.48)
+[INFO] [1796820804.957654565] [trajectory_generator_node]: Smooth Path Point: (-2.51, 5.23)
+[INFO] [1796820804.957658364] [trajectory_generator_node]: Smooth Path Point: (-2.51, 4.99)
+[INFO] [1796820804.957663798] [trajectory_generator_node]: Smooth Path Point: (-2.51, 4.74)
+[INFO] [1796820804.957668873] [trajectory_generator_node]: Smooth Path Point: (-2.49, 4.49)
+[INFO] [1796820804.957674705] [trajectory_generator_node]: Smooth Path Point: (-2.46, 4.25)
+[INFO] [1796820804.957680276] [trajectory_generator_node]: Smooth Path Point: (-2.43, 4.02)
+[INFO] [1796820804.957686397] [trajectory_generator_node]: Smooth Path Point: (-2.38, 3.81)
+[INFO] [1796820804.957691540] [trajectory_generator_node]: Smooth Path Point: (-2.32, 3.60)
+[INFO] [1796820804.957697339] [trajectory_generator_node]: Smooth Path Point: (-2.26, 3.42)
+[INFO] [1796820804.957701749] [trajectory_generator_node]: Smooth Path Point: (-2.18, 3.25)
+[INFO] [1796820804.957706761] [trajectory_generator_node]: Smooth Path Point: (-2.10, 3.11)
+[INFO] [1796820804.957717668] [trajectory_generator_node]: Smooth Path Point: (-2.00, 3.00)
+[INFO] [1796820804.957722413] [trajectory_generator_node]: Smooth Path Point: (-1.89, 2.91)
+[INFO] [1796820804.957728130] [trajectory_generator_node]: Smooth Path Point: (-1.75, 2.86)
+[INFO] [1796820804.957732223] [trajectory_generator_node]: Smooth Path Point: (-1.58, 2.83)
+[INFO] [1796820804.957738329] [trajectory_generator_node]: Smooth Path Point: (-1.40, 2.81)
+[INFO] [1796820804.957744513] [trajectory_generator_node]: Smooth Path Point: (-1.20, 2.82)
+[INFO] [1796820804.957748644] [trajectory_generator_node]: Smooth Path Point: (-0.98, 2.84)
+[INFO] [1796820804.957754283] [trajectory_generator_node]: Smooth Path Point: (-0.75, 2.88)
+[INFO] [1796820804.957760359] [trajectory_generator_node]: Smooth Path Point: (-0.52, 2.92)
+[INFO] [1796820804.957764598] [trajectory_generator_node]: Smooth Path Point: (-0.27, 2.97)
+[INFO] [1796820804.957773797] [trajectory_generator_node]: Smooth Path Point: (-0.03, 3.03)
+[INFO] [1796820804.957781248] [trajectory_generator_node]: Smooth Path Point: (0.22, 3.08)
+[INFO] [1796820804.957792067] [trajectory_generator_node]: Smooth Path Point: (0.47, 3.13)
+[INFO] [1796820804.957797673] [trajectory_generator_node]: Smooth Path Point: (0.71, 3.17)
+[INFO] [1796820804.957801656] [trajectory_generator_node]: Smooth Path Point: (0.94, 3.20)
+[INFO] [1796820804.957805537] [trajectory_generator_node]: Smooth Path Point: (1.16, 3.22)
+[INFO] [1796820804.957809470] [trajectory_generator_node]: Smooth Path Point: (1.37, 3.22)
+[INFO] [1796820804.957814937] [trajectory_generator_node]: Smooth Path Point: (1.56, 3.20)
+[INFO] [1796820804.957821137] [trajectory_generator_node]: Smooth Path Point: (1.73, 3.16)
+[INFO] [1796820804.957825248] [trajectory_generator_node]: Smooth Path Point: (1.88, 3.09)
+[INFO] [1796820804.957829035] [trajectory_generator_node]: Smooth Path Point: (2.00, 3.00)
+[INFO] [1796820804.957832834] [trajectory_generator_node]: Smooth Path Point: (2.13, 2.84)
+[INFO] [1796820804.957836564] [trajectory_generator_node]: Smooth Path Point: (2.25, 2.64)
+[INFO] [1796820804.957840379] [trajectory_generator_node]: Smooth Path Point: (2.35, 2.40)
+[INFO] [1796820804.957844113] [trajectory_generator_node]: Smooth Path Point: (2.44, 2.13)
+[INFO] [1796820804.957847883] [trajectory_generator_node]: Smooth Path Point: (2.52, 1.82)
+[INFO] [1796820804.957851584] [trajectory_generator_node]: Smooth Path Point: (2.59, 1.50)
+[INFO] [1796820804.957855354] [trajectory_generator_node]: Smooth Path Point: (2.64, 1.15)
+[INFO] [1796820804.957859123] [trajectory_generator_node]: Smooth Path Point: (2.68, 0.79)
+[INFO] [1796820804.957862973] [trajectory_generator_node]: Smooth Path Point: (2.70, 0.42)
+[INFO] [1796820804.957866819] [trajectory_generator_node]: Smooth Path Point: (2.71, 0.04)
+[INFO] [1796820804.957870693] [trajectory_generator_node]: Smooth Path Point: (2.71, -0.34)
+[INFO] [1796820804.957874529] [trajectory_generator_node]: Smooth Path Point: (2.69, -0.71)
+[INFO] [1796820804.957881668] [trajectory_generator_node]: Smooth Path Point: (2.66, -1.08)
+[INFO] [1796820804.957885730] [trajectory_generator_node]: Smooth Path Point: (2.61, -1.43)
+[INFO] [1796820804.957889592] [trajectory_generator_node]: Smooth Path Point: (2.55, -1.77)
+[INFO] [1796820804.957893402] [trajectory_generator_node]: Smooth Path Point: (2.47, -2.08)
+[INFO] [1796820804.957897203] [trajectory_generator_node]: Smooth Path Point: (2.38, -2.36)
+[INFO] [1796820804.957900912] [trajectory_generator_node]: Smooth Path Point: (2.27, -2.61)
+[INFO] [1796820804.957907235] [trajectory_generator_node]: Smooth Path Point: (2.14, -2.83)
+[INFO] [1796820804.957912974] [trajectory_generator_node]: Smooth Path Point: (2.00, -3.00)
+[INFO] [1796820804.957917001] [trajectory_generator_node]: Smooth Path Point: (1.83, -3.14)
+[INFO] [1796820804.957922848] [trajectory_generator_node]: Smooth Path Point: (1.61, -3.24)
+[INFO] [1796820804.957926936] [trajectory_generator_node]: Smooth Path Point: (1.37, -3.33)
+[INFO] [1796820804.957930763] [trajectory_generator_node]: Smooth Path Point: (1.08, -3.38)
+[INFO] [1796820804.957942317] [trajectory_generator_node]: Smooth Path Point: (0.78, -3.42)
+[INFO] [1796820804.957948580] [trajectory_generator_node]: Smooth Path Point: (0.44, -3.44)
+[INFO] [1796820804.957954467] [trajectory_generator_node]: Smooth Path Point: (0.10, -3.44)
+[INFO] [1796820804.957960214] [trajectory_generator_node]: Smooth Path Point: (-0.27, -3.43)
+[INFO] [1796820804.957979802] [trajectory_generator_node]: Smooth Path Point: (-0.64, -3.41)
+[INFO] [1796820804.957986344] [trajectory_generator_node]: Smooth Path Point: (-1.01, -3.37)
+[INFO] [1796820804.957992301] [trajectory_generator_node]: Smooth Path Point: (-1.39, -3.33)
+[INFO] [1796820804.957997857] [trajectory_generator_node]: Smooth Path Point: (-1.76, -3.29)
+[INFO] [1796820804.958003348] [trajectory_generator_node]: Smooth Path Point: (-2.12, -3.24)
+[INFO] [1796820804.958008916] [trajectory_generator_node]: Smooth Path Point: (-2.47, -3.19)
+[INFO] [1796820804.958014743] [trajectory_generator_node]: Smooth Path Point: (-2.80, -3.14)
+[INFO] [1796820804.958022064] [trajectory_generator_node]: Smooth Path Point: (-3.10, -3.10)
+[INFO] [1796820804.958028020] [trajectory_generator_node]: Smooth Path Point: (-3.38, -3.06)
+[INFO] [1796820804.958033524] [trajectory_generator_node]: Smooth Path Point: (-3.63, -3.03)
+[INFO] [1796820804.958039717] [trajectory_generator_node]: Smooth Path Point: (-3.83, -3.01)
+[INFO] [1796820804.958045225] [trajectory_generator_node]: Smooth Path Point: (-4.00, -3.00)
+[INFO] [1796820804.958115755] [trajectory_generator_node]: Sending path goal...
+[INFO] [1796820804.958587208] [trajectory_generator_node]: Goal accepted by server, waiting for result
+[INFO] [1796820804.958889397] [trajectory_generator_node]: Feedback: Distance Remaining: 5.00 m | Speed: 0.00 m/s | Status: Waypoint 0/141 reached.
+[INFO] [1796820804.958912183] [trajectory_generator_node]: Feedback: Distance Remaining: 5.00 m | Speed: 0.00 m/s | Status: Waypoint 1/141 reached.
+[INFO] [1796820804.958924783] [trajectory_generator_node]: Feedback: Distance Remaining: 5.00 m | Speed: 0.00 m/s | Status: Waypoint 2/141 reached.
+[INFO] [1796820805.558954805] [trajectory_generator_node]: Feedback: Distance Remaining: 5.08 m | Speed: 0.22 m/s | Status: Waypoint 3/141 reached.
+[INFO] [1796820806.158961747] [trajectory_generator_node]: Feedback: Distance Remaining: 5.19 m | Speed: 0.28 m/s | Status: Waypoint 4/141 reached.
+[INFO] [1796820806.758970230] [trajectory_generator_node]: Feedback: Distance Remaining: 5.29 m | Speed: 0.27 m/s | Status: Waypoint 5/141 reached.
+[INFO] [1796820807.458978246] [trajectory_generator_node]: Feedback: Distance Remaining: 5.42 m | Speed: 0.24 m/s | Status: Waypoint 6/141 reached.
+[INFO] [1796820808.158994538] [trajectory_generator_node]: Feedback: Distance Remaining: 5.54 m | Speed: 0.24 m/s | Status: Waypoint 7/141 reached.
+[INFO] [1796820808.858952918] [trajectory_generator_node]: Feedback: Distance Remaining: 5.67 m | Speed: 0.24 m/s | Status: Waypoint 8/141 reached.
+[INFO] [1796820809.658966515] [trajectory_generator_node]: Feedback: Distance Remaining: 5.82 m | Speed: 0.22 m/s | Status: Waypoint 9/141 reached.
+[INFO] [1796820810.459044037] [trajectory_generator_node]: Feedback: Distance Remaining: 5.97 m | Speed: 0.22 m/s | Status: Waypoint 10/141 reached.
+[INFO] [1796820811.258979461] [trajectory_generator_node]: Feedback: Distance Remaining: 6.12 m | Speed: 0.22 m/s | Status: Waypoint 11/141 reached.
+[INFO] [1796820812.058976950] [trajectory_generator_node]: Feedback: Distance Remaining: 6.28 m | Speed: 0.22 m/s | Status: Waypoint 12/141 reached.
+[INFO] [1796820812.759150567] [trajectory_generator_node]: Feedback: Distance Remaining: 6.42 m | Speed: 0.24 m/s | Status: Waypoint 13/141 reached.
+[INFO] [1796820813.459000345] [trajectory_generator_node]: Feedback: Distance Remaining: 6.58 m | Speed: 0.25 m/s | Status: Waypoint 14/141 reached.
+[INFO] [1796820814.158948236] [trajectory_generator_node]: Feedback: Distance Remaining: 6.73 m | Speed: 0.25 m/s | Status: Waypoint 15/141 reached.
+[INFO] [1796820814.858986930] [trajectory_generator_node]: Feedback: Distance Remaining: 6.90 m | Speed: 0.25 m/s | Status: Waypoint 16/141 reached.
+[INFO] [1796820815.458930519] [trajectory_generator_node]: Feedback: Distance Remaining: 7.03 m | Speed: 0.26 m/s | Status: Waypoint 17/141 reached.
+[INFO] [1796820816.058962171] [trajectory_generator_node]: Feedback: Distance Remaining: 7.17 m | Speed: 0.27 m/s | Status: Waypoint 18/141 reached.
+[INFO] [1796820816.558989565] [trajectory_generator_node]: Feedback: Distance Remaining: 7.29 m | Speed: 0.21 m/s | Status: Waypoint 19/141 reached.
+[INFO] [1796820817.158978355] [trajectory_generator_node]: Feedback: Distance Remaining: 7.43 m | Speed: 0.20 m/s | Status: Waypoint 20/141 reached.
+[INFO] [1796820818.059010973] [trajectory_generator_node]: Feedback: Distance Remaining: 7.63 m | Speed: 0.22 m/s | Status: Waypoint 21/141 reached.
+[INFO] [1796820819.158943398] [trajectory_generator_node]: Feedback: Distance Remaining: 7.86 m | Speed: 0.25 m/s | Status: Waypoint 22/141 reached.
+[INFO] [1796820820.358963396] [trajectory_generator_node]: Feedback: Distance Remaining: 8.08 m | Speed: 0.22 m/s | Status: Waypoint 23/141 reached.
+[INFO] [1796820821.759000405] [trajectory_generator_node]: Feedback: Distance Remaining: 8.31 m | Speed: 0.20 m/s | Status: Waypoint 24/141 reached.
+[INFO] [1796820823.359070933] [trajectory_generator_node]: Feedback: Distance Remaining: 8.57 m | Speed: 0.24 m/s | Status: Waypoint 25/141 reached.
+[INFO] [1796820824.958958096] [trajectory_generator_node]: Feedback: Distance Remaining: 8.82 m | Speed: 0.22 m/s | Status: Waypoint 26/141 reached.
+[INFO] [1796820826.759121991] [trajectory_generator_node]: Feedback: Distance Remaining: 9.10 m | Speed: 0.21 m/s | Status: Waypoint 27/141 reached.
+[INFO] [1796820828.558971489] [trajectory_generator_node]: Feedback: Distance Remaining: 9.37 m | Speed: 0.21 m/s | Status: Waypoint 28/141 reached.
+[INFO] [1796820830.558977579] [trajectory_generator_node]: Feedback: Distance Remaining: 9.67 m | Speed: 0.26 m/s | Status: Waypoint 29/141 reached.
+[INFO] [1796820832.458956357] [trajectory_generator_node]: Feedback: Distance Remaining: 9.96 m | Speed: 0.26 m/s | Status: Waypoint 30/141 reached.
+[INFO] [1796820834.358990271] [trajectory_generator_node]: Feedback: Distance Remaining: 10.25 m | Speed: 0.26 m/s | Status: Waypoint 31/141 reached.
+[INFO] [1796820836.258968691] [trajectory_generator_node]: Feedback: Distance Remaining: 10.54 m | Speed: 0.26 m/s | Status: Waypoint 32/141 reached.
+[INFO] [1796820838.058951091] [trajectory_generator_node]: Feedback: Distance Remaining: 10.81 m | Speed: 0.20 m/s | Status: Waypoint 33/141 reached.
+[INFO] [1796820839.858954601] [trajectory_generator_node]: Feedback: Distance Remaining: 11.08 m | Speed: 0.22 m/s | Status: Waypoint 34/141 reached.
+[INFO] [1796820841.558970438] [trajectory_generator_node]: Feedback: Distance Remaining: 11.33 m | Speed: 0.22 m/s | Status: Waypoint 35/141 reached.
+[INFO] [1796820843.158992992] [trajectory_generator_node]: Feedback: Distance Remaining: 11.56 m | Speed: 0.25 m/s | Status: Waypoint 36/141 reached.
+[INFO] [1796820844.658977953] [trajectory_generator_node]: Feedback: Distance Remaining: 11.76 m | Speed: 0.27 m/s | Status: Waypoint 37/141 reached.
+[INFO] [1796820845.958952534] [trajectory_generator_node]: Feedback: Distance Remaining: 11.93 m | Speed: 0.22 m/s | Status: Waypoint 38/141 reached.
+[INFO] [1796820847.158946070] [trajectory_generator_node]: Feedback: Distance Remaining: 12.06 m | Speed: 0.22 m/s | Status: Waypoint 39/141 reached.
+[INFO] [1796820848.158948741] [trajectory_generator_node]: Feedback: Distance Remaining: 12.14 m | Speed: 0.27 m/s | Status: Waypoint 40/141 reached.
+[INFO] [1796820848.958973903] [trajectory_generator_node]: Feedback: Distance Remaining: 12.19 m | Speed: 0.21 m/s | Status: Waypoint 41/141 reached.
+[INFO] [1796820849.858938374] [trajectory_generator_node]: Feedback: Distance Remaining: 12.20 m | Speed: 0.22 m/s | Status: Waypoint 42/141 reached.
+[INFO] [1796820850.858996699] [trajectory_generator_node]: Feedback: Distance Remaining: 12.19 m | Speed: 0.28 m/s | Status: Waypoint 43/141 reached.
+[INFO] [1796820851.858951572] [trajectory_generator_node]: Feedback: Distance Remaining: 12.16 m | Speed: 0.27 m/s | Status: Waypoint 44/141 reached.
+[INFO] [1796820852.958999791] [trajectory_generator_node]: Feedback: Distance Remaining: 12.10 m | Speed: 0.25 m/s | Status: Waypoint 45/141 reached.
+[INFO] [1796820854.158944259] [trajectory_generator_node]: Feedback: Distance Remaining: 12.02 m | Speed: 0.23 m/s | Status: Waypoint 46/141 reached.
+[INFO] [1796820855.358981790] [trajectory_generator_node]: Feedback: Distance Remaining: 11.94 m | Speed: 0.22 m/s | Status: Waypoint 47/141 reached.
+[INFO] [1796820856.659065799] [trajectory_generator_node]: Feedback: Distance Remaining: 11.83 m | Speed: 0.21 m/s | Status: Waypoint 48/141 reached.
+[INFO] [1796820857.958970408] [trajectory_generator_node]: Feedback: Distance Remaining: 11.72 m | Speed: 0.21 m/s | Status: Waypoint 49/141 reached.
+[INFO] [1796820859.358974943] [trajectory_generator_node]: Feedback: Distance Remaining: 11.60 m | Speed: 0.22 m/s | Status: Waypoint 50/141 reached.
+[INFO] [1796820860.658970477] [trajectory_generator_node]: Feedback: Distance Remaining: 11.48 m | Speed: 0.20 m/s | Status: Waypoint 51/141 reached.
+[INFO] [1796820861.958934807] [trajectory_generator_node]: Feedback: Distance Remaining: 11.35 m | Speed: 0.21 m/s | Status: Waypoint 52/141 reached.
+[INFO] [1796820863.258979820] [trajectory_generator_node]: Feedback: Distance Remaining: 11.23 m | Speed: 0.22 m/s | Status: Waypoint 53/141 reached.
+[INFO] [1796820864.559033909] [trajectory_generator_node]: Feedback: Distance Remaining: 11.09 m | Speed: 0.21 m/s | Status: Waypoint 54/141 reached.
+[INFO] [1796820865.658976077] [trajectory_generator_node]: Feedback: Distance Remaining: 10.97 m | Speed: 0.25 m/s | Status: Waypoint 55/141 reached.
+[INFO] [1796820866.758985678] [trajectory_generator_node]: Feedback: Distance Remaining: 10.84 m | Speed: 0.26 m/s | Status: Waypoint 56/141 reached.
+[INFO] [1796820867.758947880] [trajectory_generator_node]: Feedback: Distance Remaining: 10.71 m | Speed: 0.28 m/s | Status: Waypoint 57/141 reached.
+[INFO] [1796820868.659381535] [trajectory_generator_node]: Feedback: Distance Remaining: 10.59 m | Speed: 0.22 m/s | Status: Waypoint 58/141 reached.
+[INFO] [1796820869.558966914] [trajectory_generator_node]: Feedback: Distance Remaining: 10.45 m | Speed: 0.20 m/s | Status: Waypoint 59/141 reached.
+[INFO] [1796820870.258955238] [trajectory_generator_node]: Feedback: Distance Remaining: 10.34 m | Speed: 0.24 m/s | Status: Waypoint 60/141 reached.
+[INFO] [1796820870.958959148] [trajectory_generator_node]: Feedback: Distance Remaining: 10.20 m | Speed: 0.25 m/s | Status: Waypoint 61/141 reached.
+[INFO] [1796820871.658936764] [trajectory_generator_node]: Feedback: Distance Remaining: 10.06 m | Speed: 0.23 m/s | Status: Waypoint 62/141 reached.
+[INFO] [1796820872.358980804] [trajectory_generator_node]: Feedback: Distance Remaining: 9.91 m | Speed: 0.24 m/s | Status: Waypoint 63/141 reached.
+[INFO] [1796820873.258979275] [trajectory_generator_node]: Feedback: Distance Remaining: 9.70 m | Speed: 0.20 m/s | Status: Waypoint 64/141 reached.
+[INFO] [1796820874.159021004] [trajectory_generator_node]: Feedback: Distance Remaining: 9.50 m | Speed: 0.22 m/s | Status: Waypoint 65/141 reached.
+[INFO] [1796820875.158940900] [trajectory_generator_node]: Feedback: Distance Remaining: 9.26 m | Speed: 0.28 m/s | Status: Waypoint 66/141 reached.
+[INFO] [1796820876.058955137] [trajectory_generator_node]: Feedback: Distance Remaining: 9.05 m | Speed: 0.20 m/s | Status: Waypoint 67/141 reached.
+[INFO] [1796820877.158969189] [trajectory_generator_node]: Feedback: Distance Remaining: 8.80 m | Speed: 0.27 m/s | Status: Waypoint 68/141 reached.
+[INFO] [1796820878.159004683] [trajectory_generator_node]: Feedback: Distance Remaining: 8.56 m | Speed: 0.27 m/s | Status: Waypoint 69/141 reached.
+[INFO] [1796820879.158967051] [trajectory_generator_node]: Feedback: Distance Remaining: 8.32 m | Speed: 0.28 m/s | Status: Waypoint 70/141 reached.
+[INFO] [1796820880.158970472] [trajectory_generator_node]: Feedback: Distance Remaining: 8.08 m | Speed: 0.28 m/s | Status: Waypoint 71/141 reached.
+[INFO] [1796820881.258983436] [trajectory_generator_node]: Feedback: Distance Remaining: 7.82 m | Speed: 0.26 m/s | Status: Waypoint 72/141 reached.
+[INFO] [1796820882.259121876] [trajectory_generator_node]: Feedback: Distance Remaining: 7.59 m | Speed: 0.27 m/s | Status: Waypoint 73/141 reached.
+[INFO] [1796820883.258970814] [trajectory_generator_node]: Feedback: Distance Remaining: 7.37 m | Speed: 0.27 m/s | Status: Waypoint 74/141 reached.
+[INFO] [1796820884.158952240] [trajectory_generator_node]: Feedback: Distance Remaining: 7.17 m | Speed: 0.21 m/s | Status: Waypoint 75/141 reached.
+[INFO] [1796820885.058926832] [trajectory_generator_node]: Feedback: Distance Remaining: 6.98 m | Speed: 0.20 m/s | Status: Waypoint 76/141 reached.
+[INFO] [1796820885.858957478] [trajectory_generator_node]: Feedback: Distance Remaining: 6.82 m | Speed: 0.22 m/s | Status: Waypoint 77/141 reached.
+[INFO] [1796820886.658949186] [trajectory_generator_node]: Feedback: Distance Remaining: 6.66 m | Speed: 0.23 m/s | Status: Waypoint 78/141 reached.
+[INFO] [1796820887.359127330] [trajectory_generator_node]: Feedback: Distance Remaining: 6.54 m | Speed: 0.24 m/s | Status: Waypoint 79/141 reached.
+[INFO] [1796820887.958957849] [trajectory_generator_node]: Feedback: Distance Remaining: 6.44 m | Speed: 0.26 m/s | Status: Waypoint 80/141 reached.
+[INFO] [1796820888.558926724] [trajectory_generator_node]: Feedback: Distance Remaining: 6.37 m | Speed: 0.26 m/s | Status: Waypoint 81/141 reached.
+[INFO] [1796820889.158941081] [trajectory_generator_node]: Feedback: Distance Remaining: 6.32 m | Speed: 0.25 m/s | Status: Waypoint 82/141 reached.
+[INFO] [1796820889.758969484] [trajectory_generator_node]: Feedback: Distance Remaining: 6.31 m | Speed: 0.25 m/s | Status: Waypoint 83/141 reached.
+[INFO] [1796820890.458976629] [trajectory_generator_node]: Feedback: Distance Remaining: 6.33 m | Speed: 0.24 m/s | Status: Waypoint 84/141 reached.
+[INFO] [1796820891.358969529] [trajectory_generator_node]: Feedback: Distance Remaining: 6.40 m | Speed: 0.20 m/s | Status: Waypoint 85/141 reached.
+[INFO] [1796820892.259058671] [trajectory_generator_node]: Feedback: Distance Remaining: 6.49 m | Speed: 0.22 m/s | Status: Waypoint 86/141 reached.
+[INFO] [1796820893.258972007] [trajectory_generator_node]: Feedback: Distance Remaining: 6.61 m | Speed: 0.28 m/s | Status: Waypoint 87/141 reached.
+[INFO] [1796820894.258948483] [trajectory_generator_node]: Feedback: Distance Remaining: 6.76 m | Speed: 0.27 m/s | Status: Waypoint 88/141 reached.
+[INFO] [1796820895.258964726] [trajectory_generator_node]: Feedback: Distance Remaining: 6.91 m | Speed: 0.27 m/s | Status: Waypoint 89/141 reached.
+[INFO] [1796820896.359005364] [trajectory_generator_node]: Feedback: Distance Remaining: 7.09 m | Speed: 0.25 m/s | Status: Waypoint 90/141 reached.
+[INFO] [1796820897.359061319] [trajectory_generator_node]: Feedback: Distance Remaining: 7.26 m | Speed: 0.27 m/s | Status: Waypoint 91/141 reached.
+[INFO] [1796820898.459008881] [trajectory_generator_node]: Feedback: Distance Remaining: 7.45 m | Speed: 0.25 m/s | Status: Waypoint 92/141 reached.
+[INFO] [1796820899.459016320] [trajectory_generator_node]: Feedback: Distance Remaining: 7.62 m | Speed: 0.27 m/s | Status: Waypoint 93/141 reached.
+[INFO] [1796820900.458981364] [trajectory_generator_node]: Feedback: Distance Remaining: 7.79 m | Speed: 0.27 m/s | Status: Waypoint 94/141 reached.
+[INFO] [1796820901.358935140] [trajectory_generator_node]: Feedback: Distance Remaining: 7.94 m | Speed: 0.21 m/s | Status: Waypoint 95/141 reached.
+[INFO] [1796820902.259024383] [trajectory_generator_node]: Feedback: Distance Remaining: 8.09 m | Speed: 0.20 m/s | Status: Waypoint 96/141 reached.
+[INFO] [1796820903.058995212] [trajectory_generator_node]: Feedback: Distance Remaining: 8.20 m | Speed: 0.22 m/s | Status: Waypoint 97/141 reached.
+[INFO] [1796820903.758961302] [trajectory_generator_node]: Feedback: Distance Remaining: 8.30 m | Speed: 0.25 m/s | Status: Waypoint 98/141 reached.
+[INFO] [1796820904.458979349] [trajectory_generator_node]: Feedback: Distance Remaining: 8.38 m | Speed: 0.25 m/s | Status: Waypoint 99/141 reached.
+[INFO] [1796820905.058959956] [trajectory_generator_node]: Feedback: Distance Remaining: 8.43 m | Speed: 0.26 m/s | Status: Waypoint 100/141 reached.
+[INFO] [1796820905.858991026] [trajectory_generator_node]: Feedback: Distance Remaining: 8.45 m | Speed: 0.21 m/s | Status: Waypoint 101/141 reached.
+[INFO] [1796820906.858995904] [trajectory_generator_node]: Feedback: Distance Remaining: 8.43 m | Speed: 0.28 m/s | Status: Waypoint 102/141 reached.
+[INFO] [1796820907.959147575] [trajectory_generator_node]: Feedback: Distance Remaining: 8.38 m | Speed: 0.24 m/s | Status: Waypoint 103/141 reached.
+[INFO] [1796820909.158985961] [trajectory_generator_node]: Feedback: Distance Remaining: 8.29 m | Speed: 0.22 m/s | Status: Waypoint 104/141 reached.
+[INFO] [1796820910.458960039] [trajectory_generator_node]: Feedback: Distance Remaining: 8.18 m | Speed: 0.20 m/s | Status: Waypoint 105/141 reached.
+[INFO] [1796820911.958963356] [trajectory_generator_node]: Feedback: Distance Remaining: 8.04 m | Speed: 0.27 m/s | Status: Waypoint 106/141 reached.
+[INFO] [1796820913.360066685] [trajectory_generator_node]: Feedback: Distance Remaining: 7.91 m | Speed: 0.27 m/s | Status: Waypoint 107/141 reached.
+[INFO] [1796820914.958929505] [trajectory_generator_node]: Feedback: Distance Remaining: 7.75 m | Speed: 0.24 m/s | Status: Waypoint 108/141 reached.
+[INFO] [1796820916.458963209] [trajectory_generator_node]: Feedback: Distance Remaining: 7.60 m | Speed: 0.25 m/s | Status: Waypoint 109/141 reached.
+[INFO] [1796820918.058944537] [trajectory_generator_node]: Feedback: Distance Remaining: 7.44 m | Speed: 0.24 m/s | Status: Waypoint 110/141 reached.
+[INFO] [1796820919.658928548] [trajectory_generator_node]: Feedback: Distance Remaining: 7.29 m | Speed: 0.24 m/s | Status: Waypoint 111/141 reached.
+[INFO] [1796820921.258962191] [trajectory_generator_node]: Feedback: Distance Remaining: 7.14 m | Speed: 0.24 m/s | Status: Waypoint 112/141 reached.
+[INFO] [1796820922.858976639] [trajectory_generator_node]: Feedback: Distance Remaining: 6.99 m | Speed: 0.24 m/s | Status: Waypoint 113/141 reached.
+[INFO] [1796820924.358926632] [trajectory_generator_node]: Feedback: Distance Remaining: 6.86 m | Speed: 0.25 m/s | Status: Waypoint 114/141 reached.
+[INFO] [1796820925.758960860] [trajectory_generator_node]: Feedback: Distance Remaining: 6.73 m | Speed: 0.28 m/s | Status: Waypoint 115/141 reached.
+[INFO] [1796820927.058978322] [trajectory_generator_node]: Feedback: Distance Remaining: 6.61 m | Speed: 0.22 m/s | Status: Waypoint 116/141 reached.
+[INFO] [1796820928.358963775] [trajectory_generator_node]: Feedback: Distance Remaining: 6.49 m | Speed: 0.22 m/s | Status: Waypoint 117/141 reached.
+[INFO] [1796820929.558951470] [trajectory_generator_node]: Feedback: Distance Remaining: 6.36 m | Speed: 0.24 m/s | Status: Waypoint 118/141 reached.
+[INFO] [1796820930.558924706] [trajectory_generator_node]: Feedback: Distance Remaining: 6.24 m | Speed: 0.27 m/s | Status: Waypoint 119/141 reached.
+[INFO] [1796820931.458978871] [trajectory_generator_node]: Feedback: Distance Remaining: 6.12 m | Speed: 0.22 m/s | Status: Waypoint 120/141 reached.
+[INFO] [1796820932.359002400] [trajectory_generator_node]: Feedback: Distance Remaining: 5.97 m | Speed: 0.20 m/s | Status: Waypoint 121/141 reached.
+[INFO] [1796820933.459171017] [trajectory_generator_node]: Feedback: Distance Remaining: 5.77 m | Speed: 0.27 m/s | Status: Waypoint 122/141 reached.
+[INFO] [1796820934.558933365] [trajectory_generator_node]: Feedback: Distance Remaining: 5.54 m | Speed: 0.24 m/s | Status: Waypoint 123/141 reached.
+[INFO] [1796820935.758994574] [trajectory_generator_node]: Feedback: Distance Remaining: 5.27 m | Speed: 0.22 m/s | Status: Waypoint 124/141 reached.
+[INFO] [1796820937.058993728] [trajectory_generator_node]: Feedback: Distance Remaining: 4.98 m | Speed: 0.22 m/s | Status: Waypoint 125/141 reached.
+[INFO] [1796820938.458950601] [trajectory_generator_node]: Feedback: Distance Remaining: 4.66 m | Speed: 0.20 m/s | Status: Waypoint 126/141 reached.
+[INFO] [1796820939.958972991] [trajectory_generator_node]: Feedback: Distance Remaining: 4.31 m | Speed: 0.27 m/s | Status: Waypoint 127/141 reached.
+[INFO] [1796820941.458956945] [trajectory_generator_node]: Feedback: Distance Remaining: 3.96 m | Speed: 0.26 m/s | Status: Waypoint 128/141 reached.
+[INFO] [1796820943.058952769] [trajectory_generator_node]: Feedback: Distance Remaining: 3.58 m | Speed: 0.24 m/s | Status: Waypoint 129/141 reached.
+[INFO] [1796820944.658937547] [trajectory_generator_node]: Feedback: Distance Remaining: 3.20 m | Speed: 0.24 m/s | Status: Waypoint 130/141 reached.
+[INFO] [1796820946.258960692] [trajectory_generator_node]: Feedback: Distance Remaining: 2.82 m | Speed: 0.24 m/s | Status: Waypoint 131/141 reached.
+[INFO] [1796820947.859048556] [trajectory_generator_node]: Feedback: Distance Remaining: 2.44 m | Speed: 0.24 m/s | Status: Waypoint 132/141 reached.
+[INFO] [1796820949.359106810] [trajectory_generator_node]: Feedback: Distance Remaining: 2.09 m | Speed: 0.26 m/s | Status: Waypoint 133/141 reached.
+[INFO] [1796820950.858945340] [trajectory_generator_node]: Feedback: Distance Remaining: 1.74 m | Speed: 0.27 m/s | Status: Waypoint 134/141 reached.
+[INFO] [1796820952.258979092] [trajectory_generator_node]: Feedback: Distance Remaining: 1.40 m | Speed: 0.20 m/s | Status: Waypoint 135/141 reached.
+[INFO] [1796820953.559216272] [trajectory_generator_node]: Feedback: Distance Remaining: 1.10 m | Speed: 0.21 m/s | Status: Waypoint 136/141 reached.
+[INFO] [1796820954.758950018] [trajectory_generator_node]: Feedback: Distance Remaining: 0.82 m | Speed: 0.24 m/s | Status: Waypoint 137/141 reached.
+[INFO] [1796820955.858950949] [trajectory_generator_node]: Feedback: Distance Remaining: 0.56 m | Speed: 0.26 m/s | Status: Waypoint 138/141 reached.
+[INFO] [1796820956.758939082] [trajectory_generator_node]: Feedback: Distance Remaining: 0.35 m | Speed: 0.22 m/s | Status: Waypoint 139/141 reached.
+[INFO] [1796820957.458962805] [trajectory_generator_node]: Feedback: Distance Remaining: 0.18 m | Speed: 0.24 m/s | Status: Waypoint 140/141 reached.
+[INFO] [1796820957.459067149] [trajectory_generator_node]: Result: SUCCEEDED. Message: 

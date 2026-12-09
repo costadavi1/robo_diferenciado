@@ -1,0 +1,3 @@
+[INFO] [1796821153.180313655] [stereo_visual_odometry]: Odometria visual estéreo aguardando camera_info e imagens...
+[INFO] [1796821153.192425417] [stereo_visual_odometry]: VO inicializada: fx=381.5 fy=381.5 cx=320.0 cy=240.0 baseline=0.1200 m
+[ros2run]: Segmentation fault

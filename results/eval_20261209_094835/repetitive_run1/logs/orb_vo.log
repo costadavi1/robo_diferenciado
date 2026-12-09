@@ -1,0 +1,12 @@
+[INFO] [1796820971.541416164] [orb_visual_odometry]: Stereo ORB VO started (/stereo/left/image_raw, /stereo/right/image_raw)
+[INFO] [1796820971.564084713] [orb_visual_odometry]: Camera ready: fx=381.5 fy=381.5 cx=320.0 cy=240.0 baseline=0.1200 m
+[WARN] [1796820978.963162843] [orb_visual_odometry]: Tracking lost (matches=0, landmarks=641)
+[WARN] [1796820986.841999953] [orb_visual_odometry]: Tracking lost (matches=286, landmarks=595)
+[WARN] [1796820992.644725977] [orb_visual_odometry]: Tracking lost (matches=265, landmarks=682)
+[WARN] [1796820995.916616248] [orb_visual_odometry]: Tracking lost (matches=291, landmarks=770)
+[WARN] [1796820998.194268891] [orb_visual_odometry]: Tracking lost (matches=353, landmarks=955)
+[WARN] [1796821081.087098358] [orb_visual_odometry]: Tracking lost (matches=300, landmarks=623)
+[WARN] [1796821083.398422193] [orb_visual_odometry]: Tracking lost (matches=288, landmarks=700)
+[WARN] [1796821085.442944150] [orb_visual_odometry]: Tracking lost (matches=288, landmarks=811)
+[INFO] [1796821140.657898424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2run]: Segmentation fault

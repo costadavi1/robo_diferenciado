@@ -1,0 +1,228 @@
+[INFO] [launch]: All log files can be found below /home/davi/.ros/log/2026-12-09-09-48-35-404699-cimatec-Dell-G15-5511-23413
+[INFO] [launch]: Default logging verbosity is set to INFO
+Wheel radius from YAML: 0.1
+Wheel separation from YAML: 0.35
+[INFO] [ign gazebo-1]: process started with pid [23472]
+[INFO] [create-2]: process started with pid [23474]
+[INFO] [robot_state_publisher-3]: process started with pid [23477]
+[INFO] [rviz2-4]: process started with pid [23479]
+[INFO] [parameter_bridge-5]: process started with pid [23481]
+[INFO] [camera_noise-6]: process started with pid [23483]
+[INFO] [odom-7]: process started with pid [23485]
+[INFO] [spawner-8]: process started with pid [23487]
+[camera_noise-6] [INFO] [1796820515.893155782] [camera_noise]: camera noise stddev = 0.0070 (normalized)
+[create-2] [INFO] [1796820515.897065334] [ros_gz_sim]: Requesting list of world names.
+[robot_state_publisher-3] [INFO] [1796820515.910692085] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-3] [INFO] [1796820515.910790458] [robot_state_publisher]: got segment caster_wheel
+[robot_state_publisher-3] [INFO] [1796820515.910799864] [robot_state_publisher]: got segment chassis
+[robot_state_publisher-3] [INFO] [1796820515.910805485] [robot_state_publisher]: got segment left_camera_link
+[robot_state_publisher-3] [INFO] [1796820515.910810997] [robot_state_publisher]: got segment left_camera_optical_frame
+[robot_state_publisher-3] [INFO] [1796820515.910816995] [robot_state_publisher]: got segment left_wheel
+[robot_state_publisher-3] [INFO] [1796820515.910822836] [robot_state_publisher]: got segment right_camera_link
+[robot_state_publisher-3] [INFO] [1796820515.910826663] [robot_state_publisher]: got segment right_camera_optical_frame
+[robot_state_publisher-3] [INFO] [1796820515.910829893] [robot_state_publisher]: got segment right_wheel
+[robot_state_publisher-3] [INFO] [1796820515.910833032] [robot_state_publisher]: got segment stereo_camera_link
+[spawner-8] [INFO] [1796820516.161391445] [spawner_diff_drive_controller]: waiting for service /controller_manager/list_controllers to become available...
+[create-2] [INFO] [1796820516.425191621] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-2] [INFO] [1796820516.436648185] [ros_gz_sim]: Requested creation of entity.
+[create-2] [INFO] [1796820516.436666396] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-2]: process has finished cleanly [pid 23474]
+[rviz2-4] [INFO] [1796820516.647774547] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-4] [INFO] [1796820516.647843210] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-4] [INFO] [1796820516.697302736] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-4] [INFO] [1796820516.833023812] [rviz2]: Stereo is NOT SUPPORTED
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.914: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.914: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.914: failed to commit changes to dconf: The given address is empty
+[parameter_bridge-5] [INFO] [1796820516.917596714] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/robo_diferenciado/odometry (gz.msgs.Odometry) -> /gz/diff_drive/odometry (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1796820516.936347238] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/stereo/left/image_raw (ignition.msgs.Image) -> /stereo/left/image_clean (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1796820516.937539360] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/stereo/left/camera_info (ignition.msgs.CameraInfo) -> /stereo/left/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1796820516.937998954] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/stereo/right/image_raw (ignition.msgs.Image) -> /stereo/right/image_clean (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-5] [INFO] [1796820516.938319603] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/stereo/right/camera_info (ignition.msgs.CameraInfo) -> /stereo/right/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.944: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.944: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.944: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.968: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.968: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.968: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.968: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.987: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.987: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:36.987: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.004: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.004: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.004: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.025: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.025: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.025: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.025: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.041: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.041: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.041: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.058: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.058: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.058: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.076: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.076: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.076: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.100: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.100: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.100: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.126: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.126: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.126: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.126: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.145: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.145: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.145: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.145: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.161: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.161: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.191: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.191: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.191: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.224: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.224: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.240: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.240: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.298: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.298: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.340: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] 
+[ign gazebo-1] (ign gazebo gui:23568): dconf-WARNING **: 09:48:37.340: failed to commit changes to dconf: The given address is empty
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] [INFO] [1796820518.058652205] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_state_publisher
+[ign gazebo-1] [INFO] [1796820518.058679962] [GazeboSimROS2ControlPlugin]: robot_param_node is robot_description
+[ign gazebo-1] [INFO] [1796820518.412976144] [gz_ros2_control]: connected to service!! robot_state_publisher asking for robot_description
+[ign gazebo-1] [INFO] [1796820518.413259908] [gz_ros2_control]: Received URDF from param server
+[ign gazebo-1] [INFO] [1796820518.415993727] [gz_ros2_control]: The position_proportional_gain has been set to: 0.1
+[ign gazebo-1] [INFO] [1796820518.416038371] [gz_ros2_control]: Loading joint: left_wheel_joint
+[ign gazebo-1] [INFO] [1796820518.416049775] [gz_ros2_control]: 	State:
+[ign gazebo-1] [INFO] [1796820518.416057124] [gz_ros2_control]: 		 position
+[ign gazebo-1] [INFO] [1796820518.416063870] [gz_ros2_control]: 		 velocity
+[ign gazebo-1] [INFO] [1796820518.416067975] [gz_ros2_control]: 	Command:
+[ign gazebo-1] [INFO] [1796820518.416071795] [gz_ros2_control]: 		 velocity
+[ign gazebo-1] [INFO] [1796820518.416082203] [gz_ros2_control]: Loading joint: right_wheel_joint
+[ign gazebo-1] [INFO] [1796820518.416086422] [gz_ros2_control]: 	State:
+[ign gazebo-1] [INFO] [1796820518.416089842] [gz_ros2_control]: 		 position
+[ign gazebo-1] [INFO] [1796820518.416093248] [gz_ros2_control]: 		 velocity
+[ign gazebo-1] [INFO] [1796820518.416096486] [gz_ros2_control]: 	Command:
+[ign gazebo-1] [INFO] [1796820518.416099599] [gz_ros2_control]: 		 velocity
+[ign gazebo-1] [INFO] [1796820518.416249700] [resource_manager]: Initialize hardware 'GazeboSystem' 
+[ign gazebo-1] [INFO] [1796820518.416288998] [resource_manager]: Successful initialization of hardware 'GazeboSystem'
+[ign gazebo-1] [INFO] [1796820518.416309675] [resource_manager]: 'configure' hardware 'GazeboSystem' 
+[ign gazebo-1] [INFO] [1796820518.416313402] [gz_ros2_control]: System Successfully configured!
+[ign gazebo-1] [INFO] [1796820518.416323602] [resource_manager]: Successful 'configure' of hardware 'GazeboSystem'
+[ign gazebo-1] [INFO] [1796820518.416327624] [resource_manager]: 'activate' hardware 'GazeboSystem' 
+[ign gazebo-1] [INFO] [1796820518.416332313] [resource_manager]: Successful 'activate' of hardware 'GazeboSystem'
+[ign gazebo-1] [INFO] [1796820518.416336212] [gz_ros2_control]: Loading controller_manager
+[ign gazebo-1] [WARN] [1796820518.449906775] [gz_ros2_control]:  Desired controller update period (0.02 s) is slower than the gazebo simulation period (0.004 s).
+[ign gazebo-1] [INFO] [1796820518.666432603] [controller_manager]: Loading controller 'diff_drive_controller'
+[spawner-8] [INFO] [1796820518.676549417] [spawner_diff_drive_controller]: [94mLoaded [1mdiff_drive_controller[0m
+[ign gazebo-1] [INFO] [1796820518.677311815] [controller_manager]: Configuring controller 'diff_drive_controller'
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[spawner-8] [INFO] [1796820519.142745751] [spawner_diff_drive_controller]: [92mConfigured and activated [1mdiff_drive_controller[0m
+[INFO] [spawner-8]: process has finished cleanly [pid 23487]
+[INFO] [spawner-9]: process started with pid [23844]
+[spawner-9] [INFO] [1796820519.579178454] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ign gazebo-1] [INFO] [1796820519.831248755] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-9] [INFO] [1796820519.842215597] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[ign gazebo-1] [INFO] [1796820519.843017130] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[ign gazebo-1] [INFO] [1796820519.843085687] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-9] [INFO] [1796820519.902343875] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-9]: process has finished cleanly [pid 23844]
+[camera_noise-6] [INFO] [1796820527.935649161] [camera_noise]: images processed per second: left 0.2, right 0.1
+[camera_noise-6] [INFO] [1796820535.892915655] [camera_noise]: images processed per second: left 31.5, right 31.5
+[camera_noise-6] [INFO] [1796820545.892784400] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820555.892676838] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820565.894630665] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820575.892519524] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820585.892458239] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820595.892383707] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820605.892353156] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820615.892312837] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820625.892284861] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820635.892277014] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820645.892285227] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820655.892269936] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820665.892294425] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820675.892294992] [camera_noise]: images processed per second: left 30.3, right 30.3
+[camera_noise-6] [INFO] [1796820685.892317814] [camera_noise]: images processed per second: left 30.3, right 30.3
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[camera_noise-6] [INFO] [1796820690.413005932] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-5] [INFO] [1796820690.413014776] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-3] [INFO] [1796820690.413023870] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rviz2-4] [INFO] [1796820690.413113478] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[odom-7] [INFO] [1796820690.413122509] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 23477]
+[INFO] [odom-7]: process has finished cleanly [pid 23485]
+[INFO] [parameter_bridge-5]: process has finished cleanly [pid 23481]
+[INFO] [camera_noise-6]: process has finished cleanly [pid 23483]
+[INFO] [rviz2-4]: process has finished cleanly [pid 23479]
+[ign gazebo-1] [INFO] [1796820690.751212430] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ign gazebo-1] [INFO] [1796820690.751306087] [controller_manager]: Shutdown request received....
+[ign gazebo-1] [INFO] [1796820690.751363944] [controller_manager]: Shutting down all controllers in the controller manager.
+[ign gazebo-1] [INFO] [1796820690.751381239] [controller_manager]: Deactivating controller 'diff_drive_controller'
+[ign gazebo-1] [INFO] [1796820690.751437361] [controller_manager]: Shutting down controller 'diff_drive_controller'
+[ign gazebo-1] [INFO] [1796820690.751456397] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ign gazebo-1] [INFO] [1796820690.751467549] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ign gazebo-1] [INFO] [1796820690.751483939] [resource_manager]: 'deactivate' hardware 'GazeboSystem' 
+[ign gazebo-1] [INFO] [1796820690.751493899] [resource_manager]: Successful 'deactivate' of hardware 'GazeboSystem'
+[ign gazebo-1] [INFO] [1796820690.751496098] [resource_manager]: 'shutdown' hardware 'GazeboSystem' 
+[ign gazebo-1] [INFO] [1796820690.751498858] [resource_manager]: Successful 'shutdown' of hardware 'GazeboSystem'
+[ign gazebo-1] [INFO] [1796820690.751501173] [controller_manager]: Shutting down the controller manager.
+[ERROR] [ign gazebo-1]: process has died [pid 23472, exit code -2, cmd 'ruby /usr/bin/ign gazebo -r  /home/davi/mestrado_final/install/robo_diferenciado/share/robo_diferenciado/worlds/eval/eval_textured.sdf --force-version 6'].
