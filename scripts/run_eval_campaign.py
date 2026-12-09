@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'src'))
 from odom_error_analysis import evaluate, plot_trajectories, read_bag  # noqa: E402
 
 PKG = 'robo_diferenciado'
-ALL_WORLDS = ['textured', 'low_texture', 'repetitive', 'dynamic', 'dark', 'slippery', 'rough']
+ALL_WORLDS = ['textured', 'low_texture', 'repetitive', 'dynamic', 'dark', 'slippery']
 GT = '/gz/diff_drive/odometry'
 ESTIMATORS = {'/odom': 'wheels', '/stereo_vo/odom': 'stereo VO', '/orb_vo/odometry': 'ORB VO'}
 METRICS = [('ate_rmse_m', 'ATE RMSE (m)', 3), ('yaw_rmse_deg', 'yaw RMSE (deg)', 2),
