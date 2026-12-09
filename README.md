@@ -46,14 +46,34 @@ Launch simulation:
 ```bash
 ros2 launch robo_diferenciado diff_drive.launch.py
 ```
-Run Visual Odometry node:
+Run the stereo visual odometry node:
 ```bash
 ros2 run robo_diferenciado stereo_vo_node.py --ros-args -p use_sim_time:=true
 ```
+Run the ORB visual odometry node:
+```bash
+ros2 run robo_diferenciado orb_vo --ros-args -r __node:=orb_visual_odometry \
+  --params-file $(ros2 pkg prefix robo_diferenciado)/share/robo_diferenciado/config/orb_vo.yaml \
+  -p publish_tf:=false
+```
+`publish_tf:=false` keeps the ORB VO from publishing the `odom` TF, which the
+diff drive controller already publishes.
+
 Drive robot with the keyboard:
 ```bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -r /cmd_vel:=/diff_drive_controller/cmd_vel
 ```
+Or let it drive the reference path by itself (instead of the keyboard). Start
+the path follower first, then the trajectory generator, which sends it the path:
+```bash
+ros2 run robo_diferenciado path_follower --ros-args -r /odom:=/gz/diff_drive/odometry
+ros2 run robo_diferenciado trajectory_generator
+```
+The remap makes the path follower steer with the ground truth, so the robot
+drives the same real path in every world and every run. Without it,
+`path_follower` steers with the wheel odometry. Its drift then moves the real
+path away from the reference path, and in the slippery world the robot can run
+into an obstacle. 
 
 ![Demo](media/demo.gif)
 
@@ -83,16 +103,8 @@ ros2 launch robo_diferenciado diff_drive.launch.py world:=eval/eval_textured.sdf
 Add `gz_args_extra:="-s --headless-rendering" rviz:=false` to run without the
 Gazebo GUI, which is faster for batch runs. The cameras still render.
 
-To make the runs repeatable, have the path follower steer with the ground
-truth, so the robot drives the same real path in every world and every run:
-```bash
-ros2 run robo_diferenciado path_follower --ros-args -r /odom:=/gz/diff_drive/odometry
-ros2 run robo_diferenciado trajectory_generator
-```
-Without the remap, `path_follower` steers with the wheel odometry. Its drift
-then moves the real path away from the reference path, and in the slippery
-world the robot can run into an obstacle. Do not pass `use_sim_time:=true` to
-these two nodes: `/clock` is not bridged, so `now()` stays at 0.
+To make the runs repeatable, drive the reference path with the path follower
+steering with the ground truth (see [Running](#running)).
 
 ### Camera noise
 
@@ -137,10 +149,10 @@ using a recorded rosbag. The campaign script above uses it for every run; the
 steps below are for a bag recorded by hand.
 
 ### 1. Record a bag
-With the simulation, the VO node and the teleop running, record only the three
+With the simulation, both VO nodes and the teleop running, record only the four
 topics used by the script:
 ```bash
-ros2 bag record --use-sim-time -o odom_bag /gz/diff_drive/odometry /odom /stereo_vo/odom
+ros2 bag record --use-sim-time -o odom_bag /gz/diff_drive/odometry /odom /stereo_vo/odom /orb_vo/odometry
 ```
 Drive the robot, then stop the recording with `Ctrl+C`. The `-o` folder must
 not already exist, so use a new name for each recording.
@@ -151,8 +163,9 @@ Source ROS 2 (the script needs `rosbag2_py` and `rclpy`) and run it from the
 ```bash
 source /opt/ros/humble/setup.bash
 cd src
-python3 odom_error_analysis.py ../odom_bag --bag-time
+python3 odom_error_analysis.py ../odom_bag --bag-time --est /odom /stereo_vo/odom /orb_vo/odometry
 ```
+Without `--est`, only `/odom` and `/stereo_vo/odom` are compared.
 
 | Option | Description |
 |---|---|

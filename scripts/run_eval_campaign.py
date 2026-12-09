@@ -132,11 +132,11 @@ def run_once(world, run_dir, args):
             raise RuntimeError('simulation did not start (no /odom); see logs/sim.log')
 
         start('stereo_vo', ['ros2', 'run', PKG, 'stereo_vo_node.py', '--ros-args',
-                            '-p', 'use_sim_time:=true', '-p', 'publish_debug_image:=false'])
+                            '-p', 'use_sim_time:=true', '-p', 'publish_debug_image:=true'])
         start('orb_vo', ['ros2', 'run', PKG, 'orb_vo', '--ros-args',
                          '-r', '__node:=orb_visual_odometry',
                          '--params-file', os.path.join(share, 'config', 'orb_vo.yaml'),
-                         '-p', 'publish_debug_image:=false', '-p', 'publish_tf:=false'])
+                         '-p', 'publish_debug_image:=true', '-p', 'publish_tf:=false'])
         for topic in ('/stereo_vo/odom', '/orb_vo/odometry'):
             if not wait_for_topic(topic, args.startup_timeout):
                 log(f'  WARNING: no message on {topic} yet; recording anyway')
